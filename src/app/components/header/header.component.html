@@ -1,0 +1,34 @@
+<header class="header" [class.scrolled]="isScrolled">
+  <div class="container header-container">
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      Mazzola Arquitectura
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="nav-desktop">
+      <ul class="nav-list">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+        <li><a routerLink="/quienes-somos" routerLinkActive="active">Quiénes somos</a></li>
+        <li><a routerLink="/" fragment="proyectos">Proyectos</a></li>
+        <li><a routerLink="/" fragment="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mobile Hamburger Button -->
+    <button class="menu-toggle" [class.open]="isMenuOpen" (click)="toggleMenu()" aria-label="Abrir menú">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <!-- Mobile Navigation Overlay -->
+    <nav class="nav-mobile" [class.open]="isMenuOpen">
+      <ul class="nav-list-mobile">
+        <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+            (click)="closeMenu()">Inicio</a></li>
+        <li><a routerLink="/quienes-somos" routerLinkActive="active" (click)="closeMenu()">Quiénes somos</a></li>
+        <li><a routerLink="/" fragment="proyectos" (click)="closeMenu()">Proyectos</a></li>
+        <li><a routerLink="/" fragment="contacto" (click)="closeMenu()">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

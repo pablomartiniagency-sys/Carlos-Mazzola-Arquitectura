@@ -1,0 +1,471 @@
+/* Utility classes for layout */
+.bg-soft {
+  background-color: var(--color-bg-soft);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+.section-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--color-muted);
+  max-width: 600px;
+}
+
+.section-header {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #E6E4DF;
+  background-image: linear-gradient(45deg, #E6E4DF 25%, #EFECE6 25%, #EFECE6 50%, #E6E4DF 50%, #E6E4DF 75%, #EFECE6 75%, #EFECE6 100%);
+  background-size: 20px 20px;
+}
+
+/* 1. HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #FFFFFF;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding-top: 80px;
+  /* Offset for header */
+}
+
+.hero-logo {
+  height: 120px;
+  width: auto;
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+/* 2. DETALLE */
+.detalle-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.detalle-image {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+
+.detalle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detalle-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.detalle-text {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+@media (min-width: 992px) {
+  .detalle-container {
+    grid-template-columns: 3fr 2fr;
+    gap: 6rem;
+  }
+}
+
+/* 3. MÉTRICAS */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  text-align: center;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.metric-number {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.metric-text {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .metric {
+    position: relative;
+  }
+
+  .metric:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -2rem;
+    width: 1px;
+    height: 60px;
+    background-color: var(--color-border);
+    transform: translateY(-50%);
+  }
+}
+
+/* 4. SERVICIOS */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+.service-card {
+  padding: 3rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-smooth);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-accent);
+}
+
+.service-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-muted);
+  margin-bottom: 2rem;
+}
+
+.service-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.service-text {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 3. PROYECTOS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  cursor: pointer;
+}
+
+.project-image {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  position: relative;
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.project-image .image-placeholder {
+  transition: transform var(--transition-smooth);
+}
+
+.project-card:hover .project-image .project-img,
+.project-card:hover .project-image .image-placeholder {
+  transform: scale(1.05);
+}
+
+.project-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.project-divider {
+  width: 40px;
+  height: 1px;
+  background-color: var(--color-border);
+  border: none;
+  margin: 1rem auto;
+}
+
+.project-location {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 4. QUIÉNES SOMOS */
+.quienes-somos {
+  background-color: var(--color-bg-soft);
+}
+
+.qs-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.qs-content {
+  padding-right: 2rem;
+}
+
+.qs-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  margin-bottom: 2rem;
+}
+
+.qs-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+
+.qs-text {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.qs-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.qs-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 992px) {
+  .qs-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+}
+
+/* 5. PROCESO */
+.process-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  max-width: 250px;
+}
+
+.step-number {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+}
+
+.step-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--color-accent);
+  margin: 1rem 0;
+}
+
+.step-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.step-text {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin-bottom: 0;
+}
+
+.process-arrow {
+  display: none;
+  font-size: 2rem;
+  color: var(--color-border);
+  font-family: var(--font-body);
+}
+
+@media (min-width: 992px) {
+  .process-timeline {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .process-arrow {
+    display: block;
+    margin-top: 4rem;
+    /* Align roughly with the icons */
+  }
+}
+
+/* 6. CIERRE / CTA */
+.cta {
+  position: relative;
+  background-color: #0A0A0A;
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+  padding: 6rem 0;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.cta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 10, 10, 0.7);
+  /* Dark overlay */
+  z-index: 1;
+}
+
+.cta-container {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto;
+  /* Push to the right, or keep centered */
+  margin-right: auto;
+}
+
+@media (min-width: 992px) {
+  .cta-container {
+    margin-right: 0;
+    text-align: right;
+    align-items: flex-end;
+    padding-right: 4rem;
+  }
+}
+
+.cta-logo {
+  height: 80px;
+  margin-bottom: 3rem;
+}
+
+.cta-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 3rem;
+  font-weight: 400;
+}
+
+.cta-contact {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+.cta-contact a {
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: opacity var(--transition-smooth);
+}
+
+.cta-contact a:hover {
+  opacity: 0.7;
+}

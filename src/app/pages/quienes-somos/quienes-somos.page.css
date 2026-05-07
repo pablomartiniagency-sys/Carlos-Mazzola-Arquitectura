@@ -1,0 +1,205 @@
+/* GLOBAL RESET FOR QUIENES SOMOS */
+.qs-section-title {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.qs-divider {
+  width: 40px;
+  height: 1px;
+  background-color: var(--color-accent);
+  border: none;
+  margin: 0 0 3rem 0;
+}
+
+/* 1. HERO FOTOGRÁFICO */
+.qs-hero {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qs-hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3); /* Lighter overlay for Mediterranean feel */
+}
+
+.qs-hero-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.qs-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: #FFFFFF;
+  line-height: 1.1;
+  font-weight: 300;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* 2. CONCEPTO GLOBAL */
+.qs-concepto {
+  padding: 8rem 0;
+  background-color: var(--color-bg);
+}
+
+.qs-concepto-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.qs-text-block {
+  font-size: 1.25rem;
+  line-height: 2;
+  color: var(--color-muted);
+}
+
+.qs-text-block p {
+  margin-bottom: 1.5rem;
+}
+
+.qs-highlight {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-text);
+  font-style: italic;
+  margin-top: 4rem !important;
+  line-height: 1.4;
+  border-left: 2px solid var(--color-accent);
+  padding-left: 2rem;
+}
+
+/* 3. SEPARADOR INMERSIVO */
+.qs-separator {
+  height: 60vh;
+  min-height: 400px;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax effect */
+}
+
+/* 4. SERVICIOS Y COLABORADORES */
+.qs-details {
+  padding: 8rem 0 10rem;
+  background-color: var(--color-bg);
+}
+
+.qs-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6rem;
+}
+
+@media (min-width: 768px) {
+  .qs-details-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.qs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.qs-list li {
+  font-size: 1.125rem;
+  color: var(--color-muted);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.qs-list li:last-child {
+  border-bottom: none;
+}
+
+.qs-collab-item {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.qs-collab-item:last-child {
+  border-bottom: none;
+}
+
+.qs-role {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+}
+
+.qs-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-text);
+}
+
+/* 5. DATOS FISCALES / FOOTER LEGAL */
+.qs-legal-footer {
+  background-color: #f8f9fa;
+  padding: 4rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.qs-legal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (min-width: 576px) {
+  .qs-legal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 992px) {
+  .qs-legal-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.qs-legal-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.qs-legal-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888;
+  margin-bottom: 0.25rem;
+}
+
+.qs-legal-value {
+  font-size: 0.8rem;
+  color: #333;
+  text-decoration: none;
+  font-family: var(--font-body);
+}
+
+.qs-legal-value[href]:hover {
+  text-decoration: underline;
+  color: var(--color-accent);
+}
