@@ -9,7 +9,7 @@
       <ul class="nav-list">
         <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
         <li><a routerLink="/quienes-somos" routerLinkActive="active">Quiénes somos</a></li>
-        <li><a routerLink="/" fragment="proyectos">Proyectos</a></li>
+        <li><a routerLink="/proyectos" routerLinkActive="active">Proyectos</a></li>
         <li><a routerLink="/" fragment="contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -26,7 +26,7 @@
         <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
             (click)="closeMenu()">Inicio</a></li>
         <li><a routerLink="/quienes-somos" routerLinkActive="active" (click)="closeMenu()">Quiénes somos</a></li>
-        <li><a routerLink="/" fragment="proyectos" (click)="closeMenu()">Proyectos</a></li>
+        <li><a routerLink="/proyectos" routerLinkActive="active" (click)="closeMenu()">Proyectos</a></li>
         <li><a routerLink="/" fragment="contacto" (click)="closeMenu()">Contacto</a></li>
       </ul>
     </nav>
