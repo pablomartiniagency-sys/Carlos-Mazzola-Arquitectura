@@ -12,6 +12,10 @@ describe('Arquitecto Mazzola', () => {
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector('.brand')?.textContent).toContain('Arquitecto Mazzola');
     expect(root.querySelector('a[href^="tel:"]')).toBeTruthy();
+    const footerLinks = root.querySelectorAll<HTMLAnchorElement>('footer nav a');
+    expect(Array.from(footerLinks, link => link.pathname)).toEqual([
+      '/', '/proyectos', '/estudio', '/servicios', '/contacto'
+    ]);
   });
 
   it('maps every archive entry to a unique static route and valid photos', () => {

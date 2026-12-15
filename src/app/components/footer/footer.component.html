@@ -7,5 +7,14 @@
       <a href="https://wa.me/34676023209" target="_blank" rel="noopener">WhatsApp ↗</a>
     </div>
   </div>
-  <div class="base"><span>© {{currentYear}} Arquitecto Mazzola</span><a href="/">Inicio ↑</a></div>
+  <div class="base">
+    <span>© {{currentYear}} Arquitecto Mazzola</span>
+    <nav aria-label="Pie de página">
+      <a routerLink="/" routerLinkActive="current" [routerLinkActiveOptions]="{exact:true}" ariaCurrentWhenActive="page">Inicio</a>
+      <a routerLink="/proyectos" routerLinkActive="current" ariaCurrentWhenActive="page">Proyectos</a>
+      <a routerLink="/estudio" routerLinkActive="current" ariaCurrentWhenActive="page">Estudio</a>
+      <a routerLink="/servicios" routerLinkActive="current" ariaCurrentWhenActive="page">Servicios</a>
+      <a routerLink="/contacto" routerLinkActive="current" ariaCurrentWhenActive="page">Contacto</a>
+    </nav>
+  </div>
 </footer>
