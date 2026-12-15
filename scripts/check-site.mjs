@@ -24,6 +24,8 @@ for (const file of pages) {
   if (file.replaceAll('\\', '/') === 'nosotros/index.html') {
     assert.match(html, /Carlos Mazzola/, file);
     assert.match(html, /Arquitecto y director del estudio/, file);
+    assert.match(html, /Espacios que mejoran la forma de habitar/, file);
+    assert.match(html, /src="\/images\/portrait\.jpg"/, file);
     assert.match(html, /inteligencia artificial/, file);
     assert.match(html, /Ver original/, file);
   } else {
@@ -35,6 +37,10 @@ for (const file of pages) {
     assert(routes.has(href.split('#')[0]), file + ' → ' + href);
   }
   for (const [tag, src] of html.matchAll(/<img [^>]*\bsrc="([^"]+)"[^>]*>/g)) {
+    if (src === '/images/portrait.jpg') {
+      assert.deepEqual(readFileSync(join(root,src)), readFileSync(join('public',src)));
+      continue;
+    }
     const original = tag.match(/data-original="([^"]+)"/)?.[1];
     if (original) {
       assert(original.startsWith('/obras/') && existsSync(join(root,original)), original);

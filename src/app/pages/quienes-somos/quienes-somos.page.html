@@ -1,17 +1,18 @@
 <section class="pad section">
   @switch (view) {
     @case ('nosotros') {
-      <div class="split">
+      <div class="split profile">
         <div>
-          <p class="label">Nosotros · Fuengirola, Málaga</p>
-          <h1>Carlos Mazzola</h1>
-          <p class="role">Arquitecto y director del estudio</p>
-          <p class="lead">Desde nuestro estudio en Fuengirola, Carlos acompaña personalmente a cada cliente en proyectos de obra nueva y reforma en la Costa del Sol.</p>
-          <p class="lead">El trabajo empieza con una conversación y un croquis. ¿Qué sombra dará el porche? ¿Cómo se verá el jardín desde el salón? El dibujo nos permite explorar juntos esas posibilidades antes de decidir.</p>
-          <p class="lead">Carlos desarrolla el proyecto y dirige la obra en colaboración con los profesionales que intervienen en cada etapa.</p>
+          <p class="label">Carlos Mazzola</p>
+          <h1>Espacios que mejoran la forma de habitar.</h1>
+          <p class="lead">Soy arquitecto independiente y tengo mi estudio en Fuengirola, Málaga. Diseño y dirijo personalmente cada proyecto, desde el primer croquis hasta la entrega de la obra.</p>
+          <p class="lead">Trabajo directamente contigo y cuento con una red de profesionales que colaboran en cada fase del proyecto.</p>
           <a class="action" routerLink="/servicios">Servicios del estudio <span>↗</span></a>
         </div>
-        <a routerLink="/proyectos/croquis-elviria"><img src="/obras/croquis-elviria/2.jpg" alt="Dibujo a mano del porche de Elviria"><span class="label">Elviria · Croquis del porche ↗</span></a>
+        <figure>
+          <img src="/images/portrait.jpg" width="1024" height="1024" alt="Retrato de Carlos Mazzola junto al río" fetchpriority="high">
+          <figcaption class="label">Arquitecto y director del estudio</figcaption>
+        </figure>
       </div>
       <section class="split archive" aria-labelledby="imagenes">
         <div>

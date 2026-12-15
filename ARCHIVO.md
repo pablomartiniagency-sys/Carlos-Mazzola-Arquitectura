@@ -1,6 +1,6 @@
 # Arquitecto Mazzola · versión 2
 
-La rama de revisión funciona sin WordPress. Las 23 fichas y 115 imágenes proceden del catálogo público de arquitectomazzola.com, consultado el 15 de diciembre de 2026. La selección de portada es Las Farolas, Nueva Andalucía y Elviria. Las imágenes de public/images pertenecen a la versión anterior y se excluyen del paquete de publicación.
+La rama de revisión funciona sin WordPress. Las 23 fichas y 115 imágenes proceden del catálogo público de arquitectomazzola.com, consultado el 15 de diciembre de 2026. La selección de portada es Las Farolas, Nueva Andalucía y Elviria. De la carpeta public/images de la versión anterior solo se publica portrait.jpg, el retrato que aparece en «Nosotros».
 
 ## Portadas reconstruidas
 
