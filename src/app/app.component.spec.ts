@@ -3,6 +3,10 @@ import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 import { artwork, caption, enhanced, photo, projects, variants } from './catalog';
 import { routes } from './app.routes';
+import { Location } from '@angular/common';
+import { ProyectosPage } from './pages/proyectos/proyectos.page';
+import { DetailPage } from './pages/detail/detail.page';
+import { ActivatedRoute } from '@angular/router';
 
 describe('Arquitecto Mazzola', () => {
   it('renders the studio identity and contact links', () => {
@@ -26,6 +30,36 @@ describe('Arquitecto Mazzola', () => {
         expect(project.labels[index - 1]).toBeTruthy();
       }
     }
+  });
+
+  it('restores a filter when returning to its history entry without losing the navigation ID', () => {
+    let state: object = {navigationId: 7};
+    const location = {
+      path: () => '/proyectos',
+      getState: () => state,
+      replaceState: (_path: string, _query: string, updated: object) => state = updated
+    };
+    TestBed.configureTestingModule({providers: [{provide:Location, useValue:location}]});
+    const open = () => TestBed.runInInjectionContext(() => new ProyectosPage());
+    const page = open();
+    expect(page.results.length).toBe(projects.length);
+    page.select('Bocetos');
+    expect(state).toEqual({navigationId:7, category:'Bocetos'});
+    expect(open().results).toEqual(projects.filter(p => p.category === 'Bocetos'));
+    state = {navigationId:8};
+    expect(open().active).toBe('Todos');
+  });
+
+  it('wraps through the gallery without carrying an original override to other views', () => {
+    const project = projects[0];
+    TestBed.configureTestingModule({providers: [{provide:ActivatedRoute, useValue:{snapshot:{data:{project}}}}]});
+    const page = TestBed.runInInjectionContext(() => new DetailPage());
+    page.original = true;
+    page.move(-1);
+    expect(page.slide).toBe(project.labels.length);
+    expect(page.original).toBeFalse();
+    page.move(1);
+    expect(page.slide).toBe(1);
   });
 
   it('keeps archive views and studies intact and discloses every reconstruction', () => {

@@ -12,6 +12,9 @@ const images = new Set();
 const editions = new Set();
 const host = process.env.SITE_URL || (process.env.CONTEXT === 'production' ? process.env.URL : process.env.DEPLOY_PRIME_URL);
 const origin = host && new URL(host).origin;
+const publicOrigin = 'https://arquitectomazzola.net';
+const titles = new Set();
+const descriptions = new Set();
 
 for (const file of pages) {
   const path = join(root, file);
@@ -31,12 +34,22 @@ for (const file of pages) {
   } else {
     assert.doesNotMatch(html, /Carlos Mazzola/i, file);
   }
-  assert.match(html, /<h1[ >]/, file);
-  assert.match(html, /<meta name="description" content="[^"]+"/, file);
+  const route = '/' + file.replaceAll('\\', '/').replace(/\/?index\.html$/, '');
+  const canonical = publicOrigin + route;
+  assert(html.includes('rel="canonical" href="' + canonical + '"'), file + ' canonical');
+  assert(html.includes('property="og:url" content="' + canonical + '"'), file + ' og:url');
+  assert.equal(html.match(/<h1[ >]/g)?.length, 1, file);
+  titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
+  descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)[1]);
+  assert(html.includes('href="' + route + '#contenido"'), file + ' skip link');
+  for (const contact of ['tel:+34676023209','mailto:arquitectomazzola@gmail.com','https://wa.me/34676023209']) {
+    assert(html.includes('href="' + contact + '"'), file + ' → ' + contact);
+  }
   for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
     assert(routes.has(href.split('#')[0]), file + ' → ' + href);
   }
   for (const [tag, src] of html.matchAll(/<img [^>]*\bsrc="([^"]+)"[^>]*>/g)) {
+    assert.match(tag, /\balt="[^"]+"/, file);
     if (src === '/images/portrait.jpg') {
       assert.deepEqual(readFileSync(join(root,src)), readFileSync(join('public',src)));
       continue;
@@ -62,10 +75,14 @@ for (const file of pages) {
     images.add(src);
   }
   if (origin) {
-    writeFileSync(path, html.replace('property="og:image" content="/', 'property="og:image" content="' + origin + '/'));
+    const output = html.replace('property="og:image" content="/', 'property="og:image" content="' + origin + '/');
+    if (origin === publicOrigin) assert.doesNotMatch(output, /https?:\/\/(localhost|127\.0\.0\.1|[^/"]+\.netlify\.app)/, file);
+    writeFileSync(path, output);
   }
 }
 const archive = readdirSync(join(root, 'obras'), {recursive:true}).filter(file => file.endsWith('.jpg'));
+assert.equal(titles.size, pages.length, 'Duplicate page titles');
+assert.equal(descriptions.size, pages.length, 'Duplicate page descriptions');
 assert.equal(images.size, archive.length, 'Some archive files are not visible in the site');
 assert.equal(editions.size * 3, ['portadas','recreaciones'].reduce((sum, dir) =>
   sum + readdirSync(join(root,dir)).filter(name => name.endsWith('.webp')).length, 0));

@@ -14,7 +14,7 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled'
       }),
-      withViewTransitions()
+      withViewTransitions({skipInitialTransition:true})
     )
   ]
 };

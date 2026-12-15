@@ -9,9 +9,9 @@
   <button #toggle class="toggle" [attr.aria-expanded]="open" aria-controls="nav"
       (click)="open = !open">{{open ? 'Cerrar' : 'Menú'}} <i></i></button>
   <nav id="nav" aria-label="Principal" (click)="open = false">
-    <a routerLink="/proyectos" routerLinkActive="current">Proyectos</a>
-    <a routerLink="/nosotros" routerLinkActive="current">Nosotros</a>
-    <a routerLink="/servicios" routerLinkActive="current">Servicios</a>
-    <a routerLink="/contacto" class="contact">Contacto <span aria-hidden="true">↗</span></a>
+    <a routerLink="/proyectos" routerLinkActive="current" ariaCurrentWhenActive="location">Proyectos</a>
+    <a routerLink="/nosotros" routerLinkActive="current" ariaCurrentWhenActive="page">Nosotros</a>
+    <a routerLink="/servicios" routerLinkActive="current" ariaCurrentWhenActive="page">Servicios</a>
+    <a routerLink="/contacto" routerLinkActive="current" ariaCurrentWhenActive="page" class="contact">Contacto <span aria-hidden="true">↗</span></a>
   </nav>
 </header>

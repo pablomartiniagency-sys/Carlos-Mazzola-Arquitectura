@@ -27,11 +27,11 @@
                 "glob": "**/*",
                 "input": "public",
                 "ignore": ["images/**", "favicon.ico"]
-                },
-                {
-                  "glob": "portrait.jpg",
-                  "input": "public/images",
-                  "output": "images"
+              },
+              {
+                "glob": "portrait.jpg",
+                "input": "public/images",
+                "output": "images"
               }
             ],
             "styles": [

@@ -10,9 +10,23 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 export class QuienesSomosPage {
   view = inject(ActivatedRoute).snapshot.routeConfig?.path;
   services = [
-    ['Obra nueva', 'Estudio de la parcela, orientación y necesidades de la vivienda. Desarrollo del proyecto de arquitectura desde el primer croquis.'],
-    ['Reformas y rehabilitación', 'Análisis del edificio existente y propuestas para adaptar la distribución, la iluminación y los espacios exteriores.'],
-    ['Dirección de obra', 'Seguimiento de la ejecución y coordinación con técnicos y profesionales durante la construcción.'],
-    ['Informes y certificados', 'Inspecciones técnicas de edificios, informes, certificados y tasaciones de inmuebles.']
+    {
+      title: 'Obra nueva',
+      text: 'Estudiamos la orientación, las vistas y los accesos de la parcela. A partir de tus necesidades, pasamos de los primeros croquis al proyecto de la vivienda.',
+      example: 'La Sierrezuela', slug: 'la-sierrezuela'
+    },
+    {
+      title: 'Reformas y rehabilitación',
+      text: 'Partimos de la distribución actual y de cómo usas la casa. Estudiamos qué espacios conectar, dónde ganar luz y cómo abrir las estancias al exterior.',
+      example: 'Elviria', slug: 'elviria'
+    },
+    {
+      title: 'Dirección de obra',
+      text: 'Seguimos la ejecución en obra, coordinamos las decisiones con los técnicos y la empresa constructora y comprobamos que los trabajos se ajusten al proyecto.'
+    },
+    {
+      title: 'Informes y certificados',
+      text: 'Realizamos inspecciones técnicas de edificios, informes, certificados y tasaciones. Cuéntanos qué trámite necesitas hacer y en qué municipio se encuentra el inmueble.'
+    }
   ];
 }

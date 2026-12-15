@@ -11,7 +11,7 @@ import { artwork, enhanced, Project, variants } from '../catalog';
         <img [src]="artwork(project)" [attr.srcset]="variants(project)" sizes="(max-width:760px) 90vw, min(44vw,720px)"
              [alt]="project.labels[project.cover - 1]" loading="lazy">
       </div>
-      <div class="row"><h3>{{project.title}}</h3><span class="arrow" aria-hidden="true">↗</span></div>
+      <div class="row"><h2>{{project.title}}</h2><span class="arrow" aria-hidden="true">↗</span></div>
       <p class="label">{{project.category}}{{project.labels[project.cover - 1].startsWith('Render') ? ' · Render' : ''}}{{enhanced(project) ? ' · Recreación con IA' : ''}}</p>
     </a>`
 })

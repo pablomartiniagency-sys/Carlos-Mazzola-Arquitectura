@@ -27,7 +27,7 @@
       <h2>Galería</h2>
       <div class="grid">
         @for (label of project.labels; track $index; let i = $index) {
-          <button (click)="show(i+1)">
+          <button (click)="show(i+1)" [attr.aria-label]="'Ampliar ' + caption(project,i+1) + ', imagen ' + (i+1)">
             <img [src]="artwork(project,i+1)" [attr.srcset]="variants(project,i+1)"
                  sizes="(max-width:760px) 90vw, min(44vw,720px)" [attr.data-original]="photo(project,i+1)"
                  loading="lazy" [alt]="project.title + ' · ' + caption(project,i+1)">
@@ -49,7 +49,7 @@
     }
     <button (click)="viewer.close()">Cerrar ×</button>
   </div>
-  <img [src]="original ? photo(project,slide) : artwork(project,slide)"
+  <img loading="lazy" [src]="original ? photo(project,slide) : artwork(project,slide)"
        [attr.srcset]="original ? null : variants(project,slide)" sizes="92vw"
        [alt]="project.labels[slide-1]">
   <div class="row">

@@ -29,7 +29,11 @@ main:focus { outline:none; }
 img { display:block; width:100%; object-fit:cover; }
 h1,h2,h3,.display { font:380 clamp(48px,6.6vw,114px)/1.02 var(--serif); letter-spacing:-.043em; text-wrap:balance; }
 h2 { font-size:clamp(39px,4.75vw,86px); }
-h3 { font-size:clamp(27px,2.4vw,45px); }
+h3,.work h2 { font-size:clamp(27px,2.4vw,45px); }
+body:has(dialog[open]) { overflow:hidden; }
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-old(root),::view-transition-new(root) { animation:none; }
+}
 .pad { padding-inline:var(--gutter); }
 .section { padding-block:var(--space); }
 .label { text-transform:uppercase; font:700 11px/1.5 var(--sans); letter-spacing:.18em; }

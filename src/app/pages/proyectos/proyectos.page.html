@@ -3,7 +3,7 @@
   <div class="row filters">
     <div role="group" aria-label="Filtrar proyectos">
       @for (item of categories; track item) {
-        <button [attr.aria-pressed]="active === item" (click)="active = item">{{item}}</button>
+        <button [attr.aria-pressed]="active === item" (click)="select(item)">{{item}}</button>
       }
     </div>
     <span class="label" aria-live="polite">{{results.length}} proyectos</span>

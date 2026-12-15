@@ -32,5 +32,6 @@ export class DetailPage {
   move(direction: number) {
     const total = this.project.labels.length;
     this.slide = (this.slide - 1 + direction + total) % total + 1;
+    this.original = false;
   }
 }

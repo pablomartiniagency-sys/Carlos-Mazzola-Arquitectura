@@ -30,8 +30,16 @@
     @case ('servicios') {
       <p class="label">Arquitectura en Málaga</p>
       <h1>Servicios</h1>
-      @for (service of services; track service[0]) {
-        <div class="service"><h3>{{service[0]}}</h3><p class="lead">{{service[1]}}</p></div>
+      @for (service of services; track service.title) {
+        <div class="service">
+          <h2>{{service.title}}</h2>
+          <div>
+            <p class="lead">{{service.text}}</p>
+            @if (service.slug) {
+              <a class="action" [routerLink]="['/proyectos',service.slug]">Ver {{service.example}} <span>↗</span></a>
+            }
+          </div>
+        </div>
       }
       <a class="action" routerLink="/contacto">Consultar al estudio <span>↗</span></a>
     }

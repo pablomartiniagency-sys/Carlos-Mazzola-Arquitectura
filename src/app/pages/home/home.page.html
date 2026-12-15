@@ -1,12 +1,15 @@
 <section class="hero pad" aria-label="Obras destacadas" aria-roledescription="carrusel">
   <div class="backdrop">
     @for (project of slides; track project.slug; let i = $index) {
-      <img class="hero-photo" [class.active]="index === i" [attr.aria-hidden]="index !== i"
-        [src]="hero(project,1920)"
-        [attr.srcset]="hero(project,1280)+' 1280w, '+hero(project,1920)+' 1920w, '+hero(project,3840)+' 3840w'"
-        sizes="max(100vw, 165svh, 1156px)"
-        [alt]="project.title + ' · Recreación con IA a partir de la fotografía de obra'"
-        [attr.fetchpriority]="i === 0 ? 'high' : 'low'">
+      <picture>
+        <source media="(max-width: 760px) and (orientation: portrait)"
+          [attr.srcset]="hero(project,1280)+' 1280w, '+hero(project,1920)+' 1920w'" sizes="165svh">
+        <img class="hero-photo" [class.active]="index === i" [attr.aria-hidden]="index !== i"
+          [src]="artwork(project)" [attr.srcset]="variants(project)"
+          sizes="max(100vw, 165svh, 1156px)" width="1920" height="1080"
+          [alt]="project.title + ' · Recreación con IA a partir de la fotografía de obra'"
+          [attr.fetchpriority]="i === 0 ? 'high' : 'low'">
+      </picture>
     }
   </div>
   <div class="intro">
@@ -72,10 +75,10 @@
         </a>
       }
     </div>
-    <button class="skip-book" (click)="about.scrollIntoView()">Saltar cuaderno ↓</button>
+    <button class="skip-book" (click)="about.focus(); about.scrollIntoView()">Saltar cuaderno ↓</button>
   </div>
 </section>
-<section class="pad section about" #about>
+<section class="pad section about" #about tabindex="-1" aria-label="Nosotros">
   <div>
     <p class="label">Nosotros</p>
     <h2>Arquitecto Mazzola</h2>

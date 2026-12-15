@@ -1,4 +1,4 @@
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" [attr.href]="skipUrl" (click)="$event.preventDefault(); content.focus(); content.scrollIntoView()">Saltar al contenido</a>
 <app-header [overlay]="home"></app-header>
-<main id="contenido" tabindex="-1"><router-outlet /></main>
+<main id="contenido" tabindex="-1" #content><router-outlet /></main>
 <app-footer />
