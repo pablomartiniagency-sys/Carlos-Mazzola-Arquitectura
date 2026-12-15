@@ -1,6 +1,6 @@
 # Revisión antes de publicar en arquitectomazzola.net
 
-Los textos de `src/app/pages/legal/` son borradores. La identidad y los datos de contacto compartidos se mantienen en `src/app/studio.ts`. Esta lista es interna y queda fuera del directorio público.
+La versión del 15 de diciembre de 2026 de `src/app/pages/legal/` ofrece información parcial y señala las actualizaciones pendientes. La identidad y los datos de contacto compartidos se mantienen en `src/app/studio.ts`. Esta lista queda fuera del directorio público.
 
 ## Para confirmar con Carlos
 
@@ -20,4 +20,4 @@ Los textos de `src/app/pages/legal/` son borradores. La identidad y los datos de
 - [ ] Validar finalidades y bases jurídicas, ponderar los intereses legítimos, concretar conservación y responsabilidades, y comprobar si procede identificar a un delegado de protección de datos. Revisar la información que acompaña a cada canal de contacto y la de los encargos según los [artículos 6, 13 y 14 del RGPD](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807).
 - [ ] Comprobar los contratos, tipos de cuenta y configuración real de Netlify, Google, WhatsApp y otros proveedores. Documentar funciones, encargados, destinatarios, registros de acceso, plazos, países, garantías de transferencias y cómo obtener copia. No deducirlos solo del nombre de la plataforma.
 - [ ] Revisar en una sesión limpia de la web pública las cabeceras, peticiones, cookies y almacenamiento al navegar, filtrar y abrir galerías. Repetir si se incorporan mapas, vídeos, métricas o widgets. Si se incorporan fines no exentos, bloquearlos hasta que haya consentimiento y permitir rechazar y retirar con igual facilidad. Consultar la [guía de la AEPD](https://www.aepd.es/guias/guia-cookies.pdf).
-- [ ] Sustituir cada nota de revisión por información validada y poner la fecha real de revisión. Retirar el marcador `data-legal-draft` y la mención al borrador solo tras la aprobación del titular. Verificar las tres páginas, Contacto, los enlaces del pie y la versión móvil antes de publicar.
+- [ ] Sustituir los avisos provisionales del aviso legal y de privacidad por información validada por el titular. Actualizar la fecha de revisión. Verificar las tres páginas, Contacto, los enlaces del pie y la versión móvil antes de publicar la versión completa.

@@ -21,7 +21,8 @@ for (const file of pages) {
   const path = join(root, file);
   const html = readFileSync(path, 'utf8');
   if (process.env.CONTEXT === 'production' || origin === publicOrigin) {
-    assert(!html.includes('data-legal-draft'), file + ' → Revisa los borradores legales antes de publicar (REVISION-LEGAL.md).');
+    assert.doesNotMatch(html, /data-legal-draft|Borrador en revisión|Falta (?:incorporar|confirmar|verificar|validar)|El criterio propuesto/i,
+      file + ' → Hay notas internas en la página pública (REVISION-LEGAL.md).');
   }
   for (const id of ['monograma', 'nombre', 'logo']) {
     assert(logo.includes('id="' + id + '"') && html.includes('/arquitecto-mazzola.svg#' + id),

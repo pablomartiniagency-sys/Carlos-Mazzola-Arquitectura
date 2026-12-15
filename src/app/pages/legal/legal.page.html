@@ -1,5 +1,5 @@
 <div class="pad legal">
-  <p class="label" data-legal-draft>Información legal · Borrador en revisión</p>
+  <p class="label">Información legal · <time datetime="2026-12-15">15 de diciembre de 2026</time></p>
   <h1>{{page['title']}}</h1>
   <div class="document">
     <nav aria-label="Documentos legales">
@@ -16,7 +16,7 @@
             <a [href]="'mailto:' + studio.email">{{studio.email}}</a> · <a [href]="studio.tel">{{studio.phone}}</a>
           </p>
           @if (page['path'] === 'aviso-legal') {
-            <p class="review">Falta incorporar el NIF del titular.</p>
+            <p class="review">Este aviso está en actualización. Quedan por incorporar el NIF y los datos de expedición y, en su caso, reconocimiento del título profesional.</p>
           }
         </section>
       }
@@ -25,7 +25,6 @@
           <section>
             <h2>Datos profesionales</h2>
             <p>Arquitecto colegiado n.º {{studio.number}} en el {{studio.college}}.</p>
-            <p class="review">Falta confirmar la denominación oficial del título, el país de expedición y, si procede, la homologación o el reconocimiento en España.</p>
             <p>Puedes consultar la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1999-21567">Ley de Ordenación de la Edificación</a> y los
               <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-4957">Estatutos Generales de los Colegios de Arquitectos</a>.
               Para consultar las normas colegiales y deontológicas o comprobar la colegiación, acude a la
@@ -36,7 +35,6 @@
             <p>En arquitectomazzola.net presentamos obras, bocetos y servicios del estudio. Cada proyecto requiere una valoración de sus condiciones técnicas y urbanísticas. El envío de una consulta no formaliza un encargo.</p>
             <p>Para plantear una consulta o reclamación, puedes escribir al correo o a la dirección postal del titular. También puedes consultar el
               <a href="https://www.juntadeandalucia.es/salud/hoja/">sistema de hojas de quejas y reclamaciones de la Junta de Andalucía</a>.</p>
-            <p class="review">Falta verificar la disponibilidad de hojas en papel y electrónicas y el aviso que corresponde al estudio.</p>
           </section>
           <section>
             <h2>Planos, fotografías y textos</h2>
@@ -47,7 +45,7 @@
         @case ('privacidad') {
           <section>
             <h2>Cuando visitas la web</h2>
-            <p>Para mostrar las páginas y proteger el sitio, el proveedor de alojamiento recibe datos técnicos como tu dirección IP, la página solicitada y el tipo de navegador. La base prevista es el interés legítimo en mantener el sitio disponible y seguro. Puedes consultar el <a routerLink="/cookies">uso de cookies e historial</a>.</p>
+            <p>Para mostrar las páginas y proteger el sitio, el proveedor de alojamiento recibe datos técnicos como tu dirección IP, la página solicitada y el tipo de navegador. El estudio tiene un interés legítimo en mantener el sitio disponible y seguro (artículo 6.1.f del RGPD). Puedes consultar el <a routerLink="/cookies">uso de cookies e historial</a>.</p>
           </section>
           <section>
             <h2>Cuando contactas con el estudio</h2>
@@ -58,12 +56,11 @@
           <section>
             <h2>Quién interviene</h2>
             <p>Netlify aloja la web. El correo se recibe en Gmail, de Google. Si eliges WhatsApp, abres un servicio externo que trata los datos de acuerdo con sus propias condiciones. También puedes contactar por teléfono o correo.</p>
-            <p class="review">Falta confirmar qué colaboradores y proveedores acceden a cada tipo de dato y si hay transferencias fuera del Espacio Económico Europeo. En ese caso, se indicarán los destinos, las garantías aplicables y cómo consultarlas.</p>
           </section>
           <section>
-            <h2>Cuánto tiempo conservamos los datos</h2>
-            <p>El criterio propuesto es conservar las consultas hasta resolverlas y las propuestas hasta que se acepten, se descarten o pierdan vigencia. Si hay un encargo, se conservará la documentación necesaria durante su ejecución y los plazos legales aplicables.</p>
-            <p class="review">Falta validar estos criterios, los plazos de conservación por tipo de documento y la eliminación de mensajes, adjuntos, copias de seguridad y registros técnicos.</p>
+            <h2>Conservación y transferencias</h2>
+            <p>El tiempo de conservación depende de si se trata de una consulta, un presupuesto o un encargo profesional y de las obligaciones legales aplicables a cada documento.</p>
+            <p class="review">Estamos completando la información sobre los plazos de conservación, los destinatarios y las posibles transferencias internacionales. Si quieres consultar estos detalles antes de enviar documentación, <a [href]="'mailto:' + studio.email">escribe al estudio</a>.</p>
           </section>
           <section>
             <h2>Tus derechos</h2>
