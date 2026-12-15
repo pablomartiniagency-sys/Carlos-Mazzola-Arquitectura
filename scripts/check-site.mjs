@@ -21,7 +21,14 @@ for (const file of pages) {
       file + ' → missing logo element ' + id);
   }
   assert.match(html, /<title>[^<]*Arquitecto Mazzola/, file);
-  assert.doesNotMatch(html, /Carlos Mazzola/i, file);
+  if (file.replaceAll('\\', '/') === 'nosotros/index.html') {
+    assert.match(html, /Carlos Mazzola/, file);
+    assert.match(html, /Arquitecto y director del estudio/, file);
+    assert.match(html, /inteligencia artificial/, file);
+    assert.match(html, /Ver original/, file);
+  } else {
+    assert.doesNotMatch(html, /Carlos Mazzola/i, file);
+  }
   assert.match(html, /<h1[ >]/, file);
   assert.match(html, /<meta name="description" content="[^"]+"/, file);
   for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {

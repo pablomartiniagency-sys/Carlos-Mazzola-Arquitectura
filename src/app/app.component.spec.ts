@@ -14,7 +14,7 @@ describe('Arquitecto Mazzola', () => {
     expect(root.querySelector('a[href^="tel:"]')).toBeTruthy();
     const footerLinks = root.querySelectorAll<HTMLAnchorElement>('footer nav a');
     expect(Array.from(footerLinks, link => link.pathname)).toEqual([
-      '/', '/proyectos', '/estudio', '/servicios', '/contacto'
+      '/', '/proyectos', '/nosotros', '/servicios', '/contacto'
     ]);
   });
 

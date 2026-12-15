@@ -14,13 +14,14 @@ export const routes: Routes = [
     data: { project }, loadComponent: () => import('./pages/detail/detail.page').then(m => m.DetailPage)
   })),
   ...Object.entries({
-    Estudio: 'Arquitecto Mazzola, estudio en Fuengirola. Del dibujo a la dirección de obra en la Costa del Sol.',
+    Nosotros: 'Conoce a Carlos Mazzola, arquitecto y director del estudio en Fuengirola, y descubre cómo trabajamos con los dibujos y las imágenes de cada proyecto.',
     Servicios: 'Proyectos de obra nueva, reformas, rehabilitación, dirección de obra, informes técnicos y tasaciones en Málaga.',
     Contacto: 'Contacta con Arquitecto Mazzola en Fuengirola por teléfono, correo electrónico o WhatsApp para hablar de tu proyecto.'
   }).map(([title, description]) => ({
     path: title.toLowerCase(), title: title + ' | Arquitecto Mazzola', loadComponent: studio,
     data: { description }
   })),
-  { path: 'quienes-somos', redirectTo: 'estudio' },
+  { path: 'estudio', redirectTo: 'nosotros', pathMatch: 'full' },
+  { path: 'quienes-somos', redirectTo: 'nosotros', pathMatch: 'full' },
   { path: '**', redirectTo: '' }
 ];

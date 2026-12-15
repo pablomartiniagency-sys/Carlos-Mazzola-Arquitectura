@@ -1,4 +1,5 @@
 /obras-realizadas /proyectos 301
 /obras-realizadas/page/2 /proyectos 301
 /trabajos/:slug /proyectos/:slug 301
-/quienes-somos /estudio 301
+/quienes-somos /nosotros 301
+/estudio /nosotros 301
