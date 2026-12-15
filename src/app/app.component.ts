@@ -32,7 +32,8 @@ export class AppComponent {
         canonical.rel = 'canonical';
         this.document.head.appendChild(canonical);
       }
-      const url = new URL(route, 'https://arquitectomazzola.net').href;
+      // The public host serves the prerendered pages at their directory URLs.
+      const url = new URL(route.endsWith('/') ? route : route + '/', 'https://arquitectomazzola.net').href;
       canonical.href = url;
       this.meta.updateTag({property:'og:url', content:url});
       this.meta.updateTag({property:'og:type', content:'website'});

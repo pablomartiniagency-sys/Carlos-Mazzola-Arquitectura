@@ -1,12 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 import { artwork, caption, enhanced, photo, projects, variants } from './catalog';
 import { routes } from './app.routes';
 import { Location } from '@angular/common';
 import { ProyectosPage } from './pages/proyectos/proyectos.page';
 import { DetailPage } from './pages/detail/detail.page';
-import { ActivatedRoute } from '@angular/router';
 
 describe('Arquitecto Mazzola', () => {
   it('renders the studio identity and contact links', () => {

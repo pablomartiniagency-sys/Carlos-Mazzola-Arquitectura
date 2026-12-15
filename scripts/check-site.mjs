@@ -13,6 +13,7 @@ const editions = new Set();
 const host = process.env.SITE_URL || (process.env.CONTEXT === 'production' ? process.env.URL : process.env.DEPLOY_PRIME_URL);
 const origin = host && new URL(host).origin;
 const publicOrigin = 'https://arquitectomazzola.net';
+const directory = route => route === '/' ? route : route + '/';
 const titles = new Set();
 const descriptions = new Set();
 
@@ -35,7 +36,7 @@ for (const file of pages) {
     assert.doesNotMatch(html, /Carlos Mazzola/i, file);
   }
   const route = '/' + file.replaceAll('\\', '/').replace(/\/?index\.html$/, '');
-  const canonical = publicOrigin + route;
+  const canonical = publicOrigin + directory(route);
   assert(html.includes('rel="canonical" href="' + canonical + '"'), file + ' canonical');
   assert(html.includes('property="og:url" content="' + canonical + '"'), file + ' og:url');
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, file);
@@ -90,7 +91,7 @@ console.log('Verified ' + pages.length + ' pages, ' + images.size + ' archive im
 
 // A preview must not advertise a sitemap for a different deployment.
 if (origin) {
-  const entries = Array.from(routes, route => '  <url><loc>' + origin + route + '</loc></url>');
+  const entries = Array.from(routes, route => '  <url><loc>' + origin + directory(route) + '</loc></url>');
   writeFileSync(join(root, 'sitemap.xml'), [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
