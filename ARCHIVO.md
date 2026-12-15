@@ -1,0 +1,202 @@
+# Carlos Mazzola Arquitectura · versión 2
+
+La rama de revisión funciona sin WordPress. Las 23 fichas y 115 imágenes proceden del catálogo público de arquitectomazzola.com, consultado el 15 de diciembre de 2026. La selección de portada es Las Farolas, Nueva Andalucía y Elviria. Las imágenes de public/images pertenecen a la versión anterior y se excluyen del paquete de publicación.
+
+## Desarrollo y revisión
+
+- Instalar con `npm ci` y ejecutar `npm start`.
+- Probar con `npm test -- --watch=false --browsers=ChromeHeadless`.
+- Generar con `npm run build`. El paquete estático queda en `dist/mazzola-arquitectura/browser`. Cada página tiene su propio HTML. El paso postbuild verifica enlaces y archivos, y genera el sitemap cuando conoce el origen del despliegue (SITE_URL o las variables de Netlify).
+- En local, probar las rutas directas desde un servidor estático. Las redirecciones de public/_redirects se aplican en Netlify.
+
+## Archivo
+
+Cada proyecto de src/app/catalog.ts usa el identificador de su ficha de origen (/trabajos/identificador/). Las fotos en public/obras/identificador se numeran desde 1 siguiendo el orden de las imágenes completas de la ficha original. Los títulos, categorías y asociaciones de imágenes parten de las [dos páginas de obras](https://arquitectomazzola.com/obras-realizadas/). Se conserva la errata de la URL de Nueva Andalucía I para mantener el enlace anterior.
+
+Las descripciones y la presentación en primera persona son propuestas editoriales para revisar con Carlos. Algunas fotos muestran obra en curso. Los comparadores enfrentan vistas de archivo tomadas en momentos y ángulos distintos. Las visualizaciones identificables se rotulan como renders. Se omite el número de calle hasta que se confirme.
+
+## Correspondencia de archivos
+
+### [Clínica Las Palmeras](https://arquitectomazzola.com/trabajos/clinica-las-palmeras/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-Clínica-Las-Palmeras-después.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-Clínica-Las-Palmeras-antes.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-sala-de-espera-1.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-sala-de-espera-2.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-01-Recepción.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-07-Laboratorio.jpg)
+- [7.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-06-Consulta-2.jpg)
+- [8.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-05-Consulta-2.jpg)
+- [9.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-03-Consulta1.jpg)
+- [10.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LasPalmeras-04-Consulta1.jpg)
+
+### [Croquis de Elviria](https://arquitectomazzola.com/trabajos/croquis-elviria/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-1.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria.jpg)
+
+### [Fachada posterior](https://arquitectomazzola.com/trabajos/croquis-fachada-posterior/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Croquis-Fachada-Posterior.jpg)
+
+### [Croquis de Nueva Andalucía I](https://arquitectomazzola.com/trabajos/croquis-nueva-andalucia-i/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_1-Croquis-Nueva-Andalucia-I.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_2-Croquis-Nueva-Andalucia-I.jpg)
+
+### [Croquis de Nueva Andalucía](https://arquitectomazzola.com/trabajos/croquis-nueva-andalucia/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Croquis-Nueva-Andalucia.jpg)
+
+### [Reforma de terraza](https://arquitectomazzola.com/trabajos/croquis-reforma-terraza/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Croquis-Reforma-Terraza.jpg)
+
+### [Edificio Alarcón](https://arquitectomazzola.com/trabajos/edificio-alarcon/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/P2230401.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/P2230398.jpg)
+
+### [Edificio Condes de San Isidro](https://arquitectomazzola.com/trabajos/edificio-condes-de-san-isidro/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/12082009001.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/12082009.jpg)
+
+### [El Paraíso](https://arquitectomazzola.com/trabajos/el-paraiso/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_El-Paraiso.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_El-Paraiso1.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_El-Paraiso2.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_El-Paraiso3.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_El-Paraiso4.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_El-Paraiso5.jpg)
+
+### [Elviria I](https://arquitectomazzola.com/trabajos/elviria-i/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-I-02-Fachada-después.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-I-01-Fachada-antes.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-I-02-Terraza-antes.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-I-02-Terraza-después.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-I-03-Piscina-antes.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-I-03-Piscina-después.jpg)
+- [7.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-I-Elviria-Tom-2.jpg)
+
+### [Elviria](https://arquitectomazzola.com/trabajos/elviria/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-02-Fachada-después.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-02-Fachada-antes.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-03-Fachada-después.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-03-Fachada-antes.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-08-Fachada-Posterior.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-06-Fachada-Posterior-despues.jpg)
+- [7.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-07-Piscina-despues.jpg)
+- [8.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-06-Fachada-Posterior-antes.jpg)
+- [9.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-05-Baño-después.jpg)
+- [10.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-09-bano.jpg)
+- [11.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-05-Baño-antes.jpg)
+- [12.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-04-Dormitorio-después.jpg)
+- [13.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-02-Salón-después.jpg)
+- [14.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Elviria-02-Salón-antes.jpg)
+
+### [Juzgado](https://arquitectomazzola.com/trabajos/juzgado/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/render-edificio-1y2-31.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/render-edificio-1y2-29.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/P2230402.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/P2230400.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/P2230399.jpg)
+
+### [La Sierrezuela](https://arquitectomazzola.com/trabajos/la-sierrezuela/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-1.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-2.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-3.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-4.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-5.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-6.jpg)
+- [7.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-7.jpg)
+- [8.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-8.jpg)
+- [9.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-9.jpg)
+- [10.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-10.jpg)
+- [11.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LaSierrezuela-11.jpg)
+
+### [Las Farolas](https://arquitectomazzola.com/trabajos/las-farolas/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Las-Farolas-Entrada-después.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Las-Farolas-Entrada-antes.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Las-Farolas-Después.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Las-Farolas-Antes.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Las-Farolas-04-Escalera.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Las-Farolas-03-Baño.jpg)
+- [7.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Las-Farolas-02-Dormitorio.jpg)
+- [8.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Las-Farolas-01-Dormitorio.jpg)
+
+### [Los Boliches](https://arquitectomazzola.com/trabajos/los-boliches/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LosBoliches2.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LosBoliches1.jpg)
+
+### [Los Claveles](https://arquitectomazzola.com/trabajos/los-claveles/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Los-Claveles-01-Después.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Los-Claveles-01-Antes.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Los-Claveles-02-Después.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Los-Claveles-02-Antes.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Los-Claveles-03-Piscina-después.jpg)
+
+### [Los Pacos](https://arquitectomazzola.com/trabajos/los-pacos/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LosPacos2.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_LosPacos1.jpg)
+
+### [Mirador de la Sierrezuela](https://arquitectomazzola.com/trabajos/mirador-de-la-sierrezuela/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_Mazzola_Miradordelasierrezuela.jpg)
+
+### [Nueva Andalucía II](https://arquitectomazzola.com/trabajos/nueva-andalucia-ii/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-II-1-Croquis-Nueva-Andalucia-I.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-II-1-Fachada-Principal-antes.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-II-1-Fachada-Principal-despues.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-II-2-Croquis-Nueva-Andalucia-I.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-II-2-Fachada-Ingreso-antes.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-II-2-Fachada-Ingreso-despues.jpg)
+- [7.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-II-3-Fachada-Piscina-antes.jpg)
+- [8.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-II-3-Fachada-Piscina-despues.jpg)
+
+### [Nueva Andalucía](https://arquitectomazzola.com/trabajos/nueva-andalucia/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia03-Patio-después.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia03-Patio-antes.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-AndaluciaPiscina-noche.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-AndaluciaPiscina-noche-1.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia02-Patio-después.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia02-Patio-antes.jpg)
+- [7.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia01-Fachada-después.jpg)
+- [8.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia01-Fachada-antes.jpg)
+
+### [Nueva Andalucía I](https://arquitectomazzola.com/trabajos/nueva-andaucia-i/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-1-Despues.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-1-Antes.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-2-Despues.jpg)
+- [4.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-2-Antes.jpg)
+- [5.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-3-Despues.jpg)
+- [6.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-3-Antes.jpg)
+- [7.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-4-Despues.jpg)
+- [8.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-4-Antes.jpg)
+- [9.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-5-Despues.jpg)
+- [10.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-5-Antes.jpg)
+- [11.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-6-Despues.jpg)
+- [12.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_mazzola_Nueva-Andalucia-I-6-Antes.jpg)
+
+### [Posta Carreta](https://arquitectomazzola.com/trabajos/posta-carreta-cordoba-argentina/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_Mazzola_PostaCarreta_Argentina-2.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_Mazzola_PostaCarreta_Argentina-1.jpg)
+- [3.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_Mazzola_PostaCarreta_Argentina-3.jpg)
+
+### [Riviera](https://arquitectomazzola.com/trabajos/riviera/)
+
+- [1.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_Mazzola_Riviera-2.jpg)
+- [2.jpg](https://arquitectomazzola.com/wp-content/uploads/2017/09/Carlos_Mazzola_Riviera-1.jpg)

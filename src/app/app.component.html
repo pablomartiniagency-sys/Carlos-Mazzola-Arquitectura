@@ -1,5 +1,4 @@
-<app-header></app-header>
-<main class="main-content">
-  <router-outlet></router-outlet>
-</main>
-<app-footer></app-footer>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<app-header [overlay]="home"></app-header>
+<main id="contenido" tabindex="-1"><router-outlet /></main>
+<app-footer />

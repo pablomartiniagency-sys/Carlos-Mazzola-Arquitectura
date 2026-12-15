@@ -1,196 +1,40 @@
-<div class="page-wrapper">
-
-  <!-- 1. HERO PRINCIPAL -->
-  <section class="hero" style="background-image: url('images/hero.png');">
-    <div class="hero-overlay"></div>
-    <div class="container hero-container text-center">
-      <h1 class="hero-title fade-in" #fadeElement>Arquitectura con oficio,<br>sensibilidad y visión<br>atemporal.</h1>
-    </div>
-  </section>
-
-  <!-- 2. DETALLE -->
-  <section class="detalle section bg-soft">
-    <div class="container detalle-container">
-      <div class="detalle-image fade-in" #fadeElement>
-        <img src="images/detail.png" alt="Detalle Arquitectónico">
-      </div>
-      <div class="detalle-content fade-in" #fadeElement>
-        <h2 class="detalle-title">Los materiales, la luz y la proporción.</h2>
-        <p class="detalle-text">La belleza está en los detalles. Cada proyecto se aborda desde una mirada precisa:
-          entender el lugar, escuchar al cliente y construir una respuesta arquitectónica coherente, funcional y serena.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. MÉTRICAS DE CONFIANZA -->
-  <section class="metrics section">
-    <div class="container">
-      <div class="metrics-grid">
-        <div class="metric fade-in" #fadeElement>
-          <span class="metric-number">+25 años</span>
-          <span class="metric-text">de experiencia profesional</span>
-        </div>
-        <div class="metric fade-in" #fadeElement>
-          <span class="metric-number">Proyectos residenciales</span>
-          <span class="metric-text">diseño, reforma y dirección de obra</span>
-        </div>
-        <div class="metric fade-in" #fadeElement>
-          <span class="metric-number">Acompañamiento integral</span>
-          <span class="metric-text">desde la idea inicial hasta la ejecución</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. SERVICIOS PRINCIPALES -->
-  <section class="services section bg-soft">
-    <div class="container">
-      <div class="section-header fade-in" #fadeElement>
-        <h2 class="section-title">Servicios de arquitectura</h2>
-      </div>
-      <div class="services-grid">
-        <div class="service-card fade-in" #fadeElement>
-          <span class="service-number">01</span>
-          <h3 class="service-title">Arquitectura residencial</h3>
-          <p class="service-text">Diseño de viviendas pensadas desde la luz, la proporción, el entorno y la forma real
-            de habitar.</p>
-        </div>
-        <div class="service-card fade-in" #fadeElement>
-          <span class="service-number">02</span>
-          <h3 class="service-title">Reforma y rehabilitación</h3>
-          <p class="service-text">Transformación de espacios existentes con una mirada técnica, funcional y estética.
-          </p>
-        </div>
-        <div class="service-card fade-in" #fadeElement>
-          <span class="service-number">03</span>
-          <h3 class="service-title">Dirección y gestión de obra</h3>
-          <p class="service-text">Seguimiento riguroso de la ejecución para asegurar coherencia, calidad y control
-            durante todo el proceso.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. PROYECTOS DESTACADOS -->
-  <section class="projects section">
-    <div class="container">
-      <div class="section-header text-center fade-in" #fadeElement>
-        <h2 class="section-title">PROYECTOS</h2>
-        <p class="section-subtitle mx-auto">Residencias que trascienden el tiempo.</p>
-      </div>
-      <div class="projects-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-        <!-- Proyecto 1 -->
-        <article class="project-card fade-in" #fadeElement>
-          <div class="project-image">
-            <img src="images/villa-1.jpg" alt="Nueva Andalucía" class="project-img">
-          </div>
-          <div class="project-info text-center">
-            <h3 class="project-title">NUEVA ANDALUCÍA</h3>
-            <hr class="project-divider">
-            <p class="project-location">Costa del Sol</p>
-          </div>
-        </article>
-
-        <!-- Proyecto 2 -->
-        <article class="project-card fade-in" #fadeElement>
-          <div class="project-image">
-            <img src="images/villa-2.jpg" alt="Mirador de la Sierrezuela" class="project-img">
-          </div>
-          <div class="project-info text-center">
-            <h3 class="project-title">MIRADOR DE LA SIERREZUELA</h3>
-            <hr class="project-divider">
-            <p class="project-location">Málaga</p>
-          </div>
-        </article>
-      </div>
-      
-      <div class="text-center fade-in" #fadeElement style="margin-top: 4rem; text-align: center;">
-        <a routerLink="/proyectos" class="btn-primary" style="display: inline-block; padding: 1rem 2.5rem; border: 1px solid var(--text-color); color: var(--text-color); text-decoration: none; font-family: var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; transition: all 0.3s ease;">Ver todos los proyectos</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. QUIÉNES SOMOS -->
-  <section class="quienes-somos section">
-    <div class="container qs-container">
-      <div class="qs-content fade-in" #fadeElement>
-        <span class="qs-label">CARLOS MAZZOLA</span>
-        <h2 class="qs-title">Espacios que mejoran la forma de habitar.</h2>
-        <p class="qs-text">Arquitecto independiente con base en Málaga. Como empresa unipersonal, diseño y dirijo cada proyecto de manera personal y cercana, apoyándome en una sólida red de profesionales colaboradores para garantizar la excelencia en cada fase de la obra.</p>
-      </div>
-      <div class="qs-image fade-in" #fadeElement>
-        <img src="images/portrait.jpg" alt="Arquitecto Carlos Mazzola">
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. PROCESO DE TRABAJO -->
-  <section class="process section bg-soft">
-    <div class="container">
-      <div class="section-header text-center fade-in" #fadeElement>
-        <h2 class="section-title" style="font-family: var(--font-body); font-size: 1rem; letter-spacing: 0.15em;">
-          NUESTRO PROCESO</h2>
-        <hr class="project-divider">
-      </div>
-      <div class="process-timeline">
-        <div class="process-step fade-in" #fadeElement>
-          <span class="step-number">01</span>
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-          <h3 class="step-title">ESCUCHAR</h3>
-          <p class="step-text">Entendemos tus necesidades y deseos.</p>
-        </div>
-        <div class="process-arrow fade-in" #fadeElement>›</div>
-        <div class="process-step fade-in" #fadeElement>
-          <span class="step-number">02</span>
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <h3 class="step-title">ANALIZAR</h3>
-          <p class="step-text">Estudiamos el contexto y las posibilidades.</p>
-        </div>
-        <div class="process-arrow fade-in" #fadeElement>›</div>
-        <div class="process-step fade-in" #fadeElement>
-          <span class="step-number">03</span>
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-            <path d="M2 2l7.586 7.586"></path>
-          </svg>
-          <h3 class="step-title">DISEÑAR</h3>
-          <p class="step-text">Creamos soluciones únicas y funcionales.</p>
-        </div>
-        <div class="process-arrow fade-in" #fadeElement>›</div>
-        <div class="process-step fade-in" #fadeElement>
-          <span class="step-number">04</span>
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 17 12 22 22 17"></polyline>
-            <polyline points="2 12 12 17 22 12"></polyline>
-          </svg>
-          <h3 class="step-title">EJECUTAR</h3>
-          <p class="step-text">Gestionamos y construimos con precisión y excelencia.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CIERRE -->
-  <section id="contacto" class="cta section" style="background-image: url('images/night-cta.png');">
-    <div class="cta-overlay"></div>
-    <div class="container cta-container fade-in text-center" #fadeElement>
-      <h2 class="cta-title">Hablemos de tu<br>próximo proyecto.</h2>
-      <div class="cta-contact">
-        <a href="https://wa.me/34676023209" target="_blank" class="whatsapp-btn">
-          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1" style="vertical-align: middle; margin-right: 8px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          +34 676 023 209
-        </a><br>
-        <a href="mailto:arquitectomazzola@gmail.com">arquitectomazzola&#64;gmail.com</a>
-      </div>
-    </div>
-  </section>
-
-</div>
+<section class="hero pad" aria-label="Obras destacadas" aria-roledescription="carrusel">
+  @for (project of [current]; track project.slug) {
+    <img class="hero-photo" [src]="photo(project)" [alt]="project.title + ' · ' + project.labels[project.cover - 1]" fetchpriority="high">
+  }
+  <div class="intro">
+    <p class="label">Obra nueva y reformas</p>
+    <h1>Arquitectura en la<br><em>Costa del Sol</em></h1>
+    <a class="action" routerLink="/proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="controls">
+    <a [routerLink]="['/proyectos',current.slug]" aria-live="polite">
+      <span class="counter">0{{index + 1}} <i></i> 0{{slides.length}}</span>
+      {{current.title}} ↗
+    </a>
+    <button aria-label="Obra anterior" (click)="move(-1)">
+      <svg viewBox="0 0 24 24"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
+    </button>
+    <button aria-label="Obra siguiente" (click)="move(1)">
+      <svg viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></svg>
+    </button>
+  </div>
+</section>
+<section class="pad section">
+  <div class="row heading">
+    <h2>Obras seleccionadas</h2>
+    <a routerLink="/proyectos" class="action">Ver todos los proyectos <span>↗</span></a>
+  </div>
+  <div class="grid">
+    @for (project of selected; track project.slug) { <app-work [project]="project" /> }
+  </div>
+</section>
+<section class="pad section about">
+  <div>
+    <p class="label">El estudio</p>
+    <h2>Carlos Mazzola</h2>
+    <p class="lead">Desde mi estudio en Fuengirola proyecto viviendas y dirijo reformas en la Costa del Sol. Trabajo directamente con cada cliente, desde los primeros dibujos hasta la ejecución de la obra.</p>
+    <a class="action" routerLink="/estudio">Conocer el estudio <span>↗</span></a>
+  </div>
+  <a routerLink="/proyectos/croquis-fachada-posterior"><img src="/obras/croquis-fachada-posterior/1.jpg" alt="Ver croquis de la fachada posterior" loading="lazy"></a>
+</section>

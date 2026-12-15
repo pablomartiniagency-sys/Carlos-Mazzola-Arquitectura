@@ -1,0 +1,49 @@
+<article class="pad section">
+  <a class="label" routerLink="/proyectos">← Todos los proyectos</a>
+  <div class="row heading">
+    <h1>{{project.title}}</h1>
+    <div><p class="label">{{project.category}}</p><p class="lead">{{project.description}}</p></div>
+  </div>
+  <button class="cover" (click)="show(project.cover)" aria-label="Ampliar imagen principal">
+    <img [src]="photo(project)" [alt]="project.title + ' · ' + project.labels[project.cover - 1]" fetchpriority="high">
+    <span>{{project.labels[project.cover - 1]}}　 ⤢</span>
+  </button>
+  @if (project.comparison; as pair) {
+    <section>
+      <h2>Antes y después</h2>
+      <div class="compare" [style.--split]="position + '%'">
+        <img [src]="photo(project,pair[1])" [alt]="project.labels[pair[1]-1]" loading="lazy">
+        <img class="before" [src]="photo(project,pair[0])" [alt]="project.labels[pair[0]-1]" loading="lazy">
+        <span>Antes</span><span>Después</span>
+        <div class="divider" aria-hidden="true">↔</div>
+        <input type="range" min="0" max="100" [value]="position" #slider
+          aria-label="Porcentaje visible de la vista anterior a la reforma" (input)="position = +slider.value">
+      </div>
+    </section>
+  }
+  @if (project.labels.length > 1) {
+    <section>
+      <h2>Galería</h2>
+      <div class="grid">
+        @for (label of project.labels; track $index; let i = $index) {
+          <button (click)="show(i+1)">
+            <img [src]="photo(project,i+1)" loading="lazy" [alt]="project.title + ' · ' + label">
+            <span class="row">{{label}} <span aria-hidden="true">⤢</span></span>
+          </button>
+        }
+      </div>
+    </section>
+  }
+  <a class="next" [routerLink]="['/proyectos',next.slug]">
+    <p class="label">Siguiente proyecto</p><h2>{{next.title}} ↗</h2>
+  </a>
+</article>
+<dialog #viewer aria-label="Galería ampliada" (keydown.arrowleft)="move(-1)" (keydown.arrowright)="move(1)">
+  <div class="row"><span>{{project.title}}</span><button (click)="viewer.close()">Cerrar ×</button></div>
+  <img [src]="photo(project,slide)" [alt]="project.labels[slide-1]">
+  <div class="row">
+    <button aria-label="Imagen anterior" (click)="move(-1)" [disabled]="project.labels.length === 1">←</button>
+    <span aria-live="polite">{{project.labels[slide-1]}} · {{slide}} / {{project.labels.length}}</span>
+    <button aria-label="Imagen siguiente" (click)="move(1)" [disabled]="project.labels.length === 1">→</button>
+  </div>
+</dialog>

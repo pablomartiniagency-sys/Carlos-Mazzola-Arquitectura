@@ -1,75 +1,40 @@
-<div class="page-wrapper">
-
-  <!-- 1. HERO FOTOGRÁFICO -->
-  <section class="qs-hero fade-in" style="background-image: url('images/costa-sol-1.png');" #fadeElement>
-    <div class="qs-hero-overlay"></div>
-    <div class="container qs-hero-container">
-      <h1 class="qs-hero-title">Proyecto.<br>Promoción.<br>Construcción.</h1>
-    </div>
-  </section>
-
-  <!-- 2. FILOSOFÍA DE TRABAJO -->
-  <section class="qs-concepto section">
-    <div class="container qs-concepto-container">
-      <h2 class="qs-section-title fade-in" #fadeElement>Filosofía de Trabajo</h2>
-      <hr class="qs-divider fade-in" #fadeElement>
-      <div class="qs-text-block fade-in" #fadeElement>
-        <p>• Asesoramiento personal en la búsqueda de suelos o propiedades.</p>
-        <p>• Diseño de proyecto con estándares europeos y alta eficiencia energética.</p>
-        <p>• Ejecución mediante una red de colaboradores de máxima calidad y acreditada experiencia.</p>
-        <p>• Gestión integral y servicio llave en mano.</p>
-        <p class="qs-highlight">"Mi objetivo personal es garantizar la excelencia arquitectónica y tu absoluta tranquilidad durante todo el proceso."</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. SEPARADOR INMERSIVO -->
-  <section class="qs-separator fade-in" style="background-image: url('images/costa-sol-2.png');" #fadeElement>
-  </section>
-
-  <!-- 4. SERVICIOS Y COLABORADORES -->
-  <section class="qs-details section">
-    <div class="container">
-      <div class="qs-details-grid">
-        
-        <!-- Servicios -->
-        <div class="qs-column fade-in" #fadeElement>
-          <h2 class="qs-section-title">Servicios</h2>
-          <hr class="qs-divider">
-          <ul class="qs-list">
-            <li>Informes</li>
-            <li>Tasaciones</li>
-            <li>Proyecto de arquitectura</li>
-            <li>ITE</li>
-            <li>Reformas</li>
-            <li>Certificados</li>
-          </ul>
+<section class="pad section">
+  @switch (view) {
+    @case ('estudio') {
+      <div class="split">
+        <div>
+          <p class="label">El estudio · Fuengirola</p>
+          <h1>Carlos Mazzola</h1>
+          <p class="lead">Soy arquitecto y trabajo en la Costa del Sol. Desde mi estudio en Fuengirola acompaño a particulares y empresas en proyectos de obra nueva y reforma.</p>
+          <p class="lead">Un croquis permite comparar dos accesos, imaginar la sombra de un porche o decidir cómo abrir el salón al jardín. En el archivo del estudio puedes ver algunos de esos dibujos junto a las obras.</p>
+          <p class="lead">Llevo personalmente el proyecto y colaboro con otros profesionales durante la ejecución de la obra.</p>
+          <a class="action" routerLink="/servicios">Servicios del estudio <span>↗</span></a>
         </div>
-
-        <!-- Colaboradores -->
-        <div class="qs-column fade-in" #fadeElement>
-          <h2 class="qs-section-title">Colaboradores</h2>
-          <hr class="qs-divider">
-          <div class="qs-collab-item">
-            <span class="qs-role">Arq. Técnico</span>
-            <span class="qs-name">Jose Antonio Ríos Cuevas</span>
-          </div>
-          <div class="qs-collab-item">
-            <span class="qs-role">Construcción</span>
-            <span class="qs-name">Francisco y Carlos Salas S.L.</span>
-          </div>
-          <div class="qs-collab-item">
-            <span class="qs-role">Topografía</span>
-            <span class="qs-name">Topografía ARCA</span>
-          </div>
-          <div class="qs-collab-item">
-            <span class="qs-role">Infografía</span>
-            <span class="qs-name">Infografías 3D3</span>
+        <a routerLink="/proyectos/croquis-elviria"><img src="/obras/croquis-elviria/2.jpg" alt="Dibujo a mano del porche de Elviria"><span class="label">Elviria · Croquis del porche ↗</span></a>
+      </div>
+    }
+    @case ('servicios') {
+      <p class="label">Arquitectura en Málaga</p>
+      <h1>Servicios</h1>
+      @for (service of services; track service[0]) {
+        <div class="service"><h3>{{service[0]}}</h3><p class="lead">{{service[1]}}</p></div>
+      }
+      <a class="action" routerLink="/contacto">Consultar con Carlos <span>↗</span></a>
+    }
+    @default {
+      <div class="split">
+        <div>
+          <p class="label">Contacto · Fuengirola, Málaga</p>
+          <h1>Cuéntame tu proyecto</h1>
+          <p class="lead">¿Dónde está la vivienda o parcela? ¿Qué te gustaría hacer? Si tienes un plano o fotografías, puedes enviármelos por correo o WhatsApp.</p>
+          <div class="channels">
+            <a href="mailto:arquitectomazzola@gmail.com">arquitectomazzola&#64;gmail.com ↗</a>
+            <a href="tel:+34676023209">Llamar al +34 676 023 209 ↗</a>
+            <a href="https://wa.me/34676023209" target="_blank" rel="noopener">Escribir por WhatsApp ↗</a>
           </div>
         </div>
-
+        <img src="/obras/elviria/5.jpg" alt="Porche bajo cubierta de teja en Elviria">
       </div>
-    </div>
-  </section>
-
-</div>
+    }
+  }
+</section>

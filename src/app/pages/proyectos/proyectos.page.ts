@@ -1,35 +1,17 @@
-import { Component, OnInit, ElementRef, ViewChildren, QueryList, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Component } from '@angular/core';
+import { projects } from '../../catalog';
+import { WorkComponent } from '../../components/work.component';
 
 @Component({
   selector: 'app-proyectos',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [WorkComponent],
   templateUrl: './proyectos.page.html',
-  styleUrls: ['./proyectos.page.css']
+  styleUrl: './proyectos.page.css'
 })
-export class ProyectosPage implements AfterViewInit {
-  @ViewChildren('fadeElement') fadeElements!: QueryList<ElementRef>;
-
-  ngAfterViewInit() {
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.15
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    this.fadeElements.forEach(el => {
-      observer.observe(el.nativeElement);
-    });
+export class ProyectosPage {
+  categories = ['Todos', 'Obra nueva', 'Reforma integral', 'Bocetos'];
+  active = 'Todos';
+  get results() {
+    return projects.filter(p => this.active === 'Todos' || p.category === this.active);
   }
 }

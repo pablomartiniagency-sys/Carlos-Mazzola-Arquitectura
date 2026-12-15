@@ -1,5 +1,7 @@
 # Mazzola Arquitectura
 
+Para la **versión 2.0**, consulta [la guía de compilación y el inventario de obras](ARCHIVO.md). La documentación que sigue describe el prototipo original y se conserva como referencia histórica.
+
 ## 1. Descripción del proyecto
 Este proyecto es una aplicación web premium para **Mazzola Arquitectura**, el estudio de un arquitecto senior con extensa trayectoria profesional. Ha sido desarrollada utilizando **Angular 19** con **TypeScript** y **Standalone Components**. La web está diseñada para transmitir experiencia, solvencia técnica y un profundo conocimiento del oficio arquitectónico a través de una interfaz moderna, limpia y atemporal.
 

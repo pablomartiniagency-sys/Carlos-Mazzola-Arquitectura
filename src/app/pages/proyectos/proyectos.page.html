@@ -1,71 +1,14 @@
-<div class="page-wrapper">
-  <!-- HERO PROYECTOS -->
-  <section class="hero-small fade-in" #fadeElement>
-    <div class="container text-center">
-      <h1 class="hero-title" style="font-size: 3.5rem; margin-top: 6rem; margin-bottom: 2rem;">Portafolio</h1>
-      <p class="section-subtitle mx-auto" style="max-width: 600px;">Una selección de nuestras obras más representativas, donde la luz, el material y la proporción convergen.</p>
+<section class="pad section">
+  <h1>Proyectos</h1>
+  <div class="row filters">
+    <div role="group" aria-label="Filtrar proyectos">
+      @for (item of categories; track item) {
+        <button [attr.aria-pressed]="active === item" (click)="active = item">{{item}}</button>
+      }
     </div>
-  </section>
-
-  <!-- MASONRY GALLERY -->
-  <section class="masonry-section section">
-    <div class="container">
-      <div class="masonry-grid">
-        <!-- Proyecto 1 (Largo) -->
-        <article class="masonry-item large fade-in" #fadeElement>
-          <div class="project-image">
-            <img src="images/villa-1.jpg" alt="Nueva Andalucía" class="project-img">
-            <div class="project-overlay">
-              <h3 class="project-title-overlay">NUEVA ANDALUCÍA</h3>
-              <p class="project-location-overlay">Costa del Sol</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyecto 2 (Normal) -->
-        <article class="masonry-item fade-in" #fadeElement>
-          <div class="project-image">
-            <img src="images/villa-2.jpg" alt="Mirador de la Sierrezuela" class="project-img">
-            <div class="project-overlay">
-              <h3 class="project-title-overlay">MIRADOR DE LA SIERREZUELA</h3>
-              <p class="project-location-overlay">Málaga</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyecto 3 (Alto) -->
-        <article class="masonry-item tall fade-in" #fadeElement>
-          <div class="project-image">
-            <img src="images/villa-3.jpg" alt="Edificio Alarcón" class="project-img">
-            <div class="project-overlay">
-              <h3 class="project-title-overlay">EDIFICIO ALARCÓN</h3>
-              <p class="project-location-overlay">Costa del Sol</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyecto 4 (Normal) -->
-        <article class="masonry-item fade-in" #fadeElement>
-          <div class="project-image">
-            <img src="images/villa-4.jpg" alt="Elviria I" class="project-img">
-            <div class="project-overlay">
-              <h3 class="project-title-overlay">ELVIRIA I</h3>
-              <p class="project-location-overlay">Marbella</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proyecto 5 (Largo) -->
-        <article class="masonry-item large fade-in" #fadeElement>
-          <div class="project-image">
-            <img src="images/villa-5.jpg" alt="Reforma Terraza" class="project-img">
-            <div class="project-overlay">
-              <h3 class="project-title-overlay">REFORMA TERRAZA</h3>
-              <p class="project-location-overlay">Interiores y Exteriores</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-</div>
+    <span class="label" aria-live="polite">{{results.length}} proyectos</span>
+  </div>
+  <div class="grid">
+    @for (project of results; track project.slug) { <app-work [project]="project" /> }
+  </div>
+</section>

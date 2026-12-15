@@ -1,34 +1,24 @@
-import { Component, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+  styleUrl: './header.component.css'
 })
 export class HeaderComponent {
-  isMenuOpen = false;
-  isScrolled = false;
-
-  toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
-    if (this.isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+  @Input() overlay = false;
+  @ViewChild('toggle') toggle!: ElementRef<HTMLButtonElement>;
+  open = false;
+  onBlur(event: FocusEvent, bar: HTMLElement) {
+    if (event.relatedTarget instanceof Node && !bar.contains(event.relatedTarget)) this.open = false;
+  }
+  @HostListener('document:keydown.escape')
+  dismiss() {
+    if (this.open) {
+      this.open = false;
+      this.toggle.nativeElement.focus();
     }
-  }
-
-  closeMenu() {
-    this.isMenuOpen = false;
-    document.body.style.overflow = '';
-  }
-
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    this.isScrolled = window.scrollY > 50;
   }
 }
