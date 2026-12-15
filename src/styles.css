@@ -37,10 +37,10 @@ h3 { font-size:clamp(27px,2.4vw,45px); }
 .action span,.arrow { font:22px/1 Arial; transition:transform .3s; }
 .action:hover span,.work:hover .arrow { transform:translate(3px,-3px); }
 .row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
-.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(42px,5vw,95px) 2.8vw; }
+.grid { max-width:1440px; margin-inline:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(42px,5vw,95px) 2.8vw; }
 .frame { overflow:hidden; background:#e9e6de; }
-.frame img { aspect-ratio:1.47; transition:transform .7s; }
-.work:hover img { transform:scale(1.035); }
+.frame img { aspect-ratio:1.47; transition:filter .45s; }
+.work:hover img { filter:brightness(.91); }
 .work .row { margin-top:20px; flex-wrap:nowrap; }
 .work .label { margin-top:8px; color:var(--muted); font-size:10px; }
 .drawing img { background:white; object-fit:contain; }

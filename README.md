@@ -1,4 +1,4 @@
-# Mazzola Arquitectura
+# Arquitecto Mazzola
 
 Para la **versión 2.0**, consulta [la guía de compilación y el inventario de obras](ARCHIVO.md). La documentación que sigue describe el prototipo original y se conserva como referencia histórica.
 

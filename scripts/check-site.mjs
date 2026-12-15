@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 
 const root = 'dist/mazzola-arquitectura/browser';
 const pages = readdirSync(root, { recursive: true }).filter(file => /(^|[\\/])index\.html$/.test(file));
@@ -12,12 +13,23 @@ const origin = host && new URL(host).origin;
 for (const file of pages) {
   const path = join(root, file);
   const html = readFileSync(path, 'utf8');
+  assert.match(html, /<title>[^<]*Arquitecto Mazzola/, file);
+  assert.doesNotMatch(html, /Carlos Mazzola/i, file);
   assert.match(html, /<h1[ >]/, file);
   assert.match(html, /<meta name="description" content="[^"]+"/, file);
   for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
     assert(routes.has(href.split('#')[0]), file + ' → ' + href);
   }
   for (const [, src] of html.matchAll(/<img [^>]*src="([^"]+)"/g)) {
+    if (src.startsWith('/portadas/')) {
+      for (const width of [1280,1920,3840]) {
+        const path = join(root,src.replace('-1920.', '-' + width + '.'));
+        const info = await sharp(path).metadata();
+        assert.equal(info.width,width);
+        assert.equal(info.height,width * 9 / 16);
+      }
+      continue;
+    }
     assert(src.startsWith('/obras/') && existsSync(join(root, src)), file + ' → ' + src);
     images.add(src);
   }

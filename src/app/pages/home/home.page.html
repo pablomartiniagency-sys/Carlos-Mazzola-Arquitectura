@@ -1,16 +1,24 @@
 <section class="hero pad" aria-label="Obras destacadas" aria-roledescription="carrusel">
-  @for (project of [current]; track project.slug) {
-    <img class="hero-photo" [src]="photo(project)" [alt]="project.title + ' · ' + project.labels[project.cover - 1]" fetchpriority="high">
-  }
+  <div class="backdrop">
+    @for (project of slides; track project.slug; let i = $index) {
+      <img class="hero-photo" [class.active]="index === i" [attr.aria-hidden]="index !== i"
+        [src]="hero(project,1920)"
+        [attr.srcset]="hero(project,1280)+' 1280w, '+hero(project,1920)+' 1920w, '+hero(project,3840)+' 3840w'"
+        sizes="max(100vw, 165svh, 1156px)"
+        [alt]="project.title + ' · Recreación con IA a partir de la fotografía de obra'"
+        [attr.fetchpriority]="i === 0 ? 'high' : 'low'">
+    }
+  </div>
   <div class="intro">
     <p class="label">Obra nueva y reformas</p>
-    <h1>Arquitectura en la<br><em>Costa del Sol</em></h1>
+    <h1><span>Arquitectura en la</span> <em>Costa del Sol</em></h1>
     <a class="action" routerLink="/proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a>
   </div>
   <div class="controls">
     <a [routerLink]="['/proyectos',current.slug]" aria-live="polite">
       <span class="counter">0{{index + 1}} <i></i> 0{{slides.length}}</span>
       {{current.title}} ↗
+      <small>Recreación con IA</small>
     </a>
     <button aria-label="Obra anterior" (click)="move(-1)">
       <svg viewBox="0 0 24 24"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
@@ -20,19 +28,31 @@
     </button>
   </div>
 </section>
-<section class="pad section">
-  <div class="row heading">
-    <h2>Obras seleccionadas</h2>
-    <a routerLink="/proyectos" class="action">Ver todos los proyectos <span>↗</span></a>
-  </div>
-  <div class="grid">
-    @for (project of selected; track project.slug) { <app-work [project]="project" /> }
+<section class="folio" aria-label="Obras seleccionadas">
+  <div class="desk pad">
+    <div class="heading">
+      <p class="label">Cuaderno de obra</p>
+      <h2>Obras <em>seleccionadas</em></h2>
+      <a routerLink="/proyectos" class="action">Ver todos los proyectos <span>↗</span></a>
+    </div>
+    <div class="book">
+      @for (project of selected; track project.slug; let i = $index) {
+        <a class="sheet" [routerLink]="['/proyectos',project.slug]" [style.z-index]="selected.length - i">
+          <div class="row label"><span>{{project.category}}</span><span>0{{i+1}} / 04</span></div>
+          <img [src]="photo(project)" [alt]="project.labels[project.cover - 1]" loading="lazy"
+            [class.sketch]="project.category === 'Bocetos'">
+          <div class="row"><h3>{{project.title}}</h3><span class="arrow">↗</span></div>
+          <p>{{project.labels[project.cover-1]}}</p>
+        </a>
+      }
+    </div>
+    <button class="skip-book" (click)="about.scrollIntoView()">Saltar cuaderno ↓</button>
   </div>
 </section>
-<section class="pad section about">
+<section class="pad section about" #about>
   <div>
     <p class="label">El estudio</p>
-    <h2>Carlos Mazzola</h2>
+    <h2>Arquitecto Mazzola</h2>
     <p class="lead">Desde mi estudio en Fuengirola proyecto viviendas y dirijo reformas en la Costa del Sol. Trabajo directamente con cada cliente, desde los primeros dibujos hasta la ejecución de la obra.</p>
     <a class="action" routerLink="/estudio">Conocer el estudio <span>↗</span></a>
   </div>

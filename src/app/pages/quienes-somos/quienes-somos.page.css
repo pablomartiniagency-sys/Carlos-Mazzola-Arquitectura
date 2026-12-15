@@ -2,6 +2,7 @@
 .service { padding-block:35px; border-top:1px solid var(--rule); align-items:start; }
 h1 { margin:30px 0; }
 .lead + .lead,.action { margin-top:23px; }
+.split img { max-width:760px; margin-inline:auto; }
 .split a img { mix-blend-mode:multiply; margin-bottom:20px; }
 .channels { margin-top:40px; display:grid; overflow-wrap:anywhere; }
 .channels a { padding-block:16px; border-top:1px solid var(--rule); }

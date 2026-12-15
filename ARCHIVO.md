@@ -1,6 +1,22 @@
-# Carlos Mazzola Arquitectura · versión 2
+# Arquitecto Mazzola · versión 2
 
 La rama de revisión funciona sin WordPress. Las 23 fichas y 115 imágenes proceden del catálogo público de arquitectomazzola.com, consultado el 15 de diciembre de 2026. La selección de portada es Las Farolas, Nueva Andalucía y Elviria. Las imágenes de public/images pertenecen a la versión anterior y se excluyen del paquete de publicación.
+
+## Portadas reconstruidas
+
+Las tres vistas de portada son recreaciones con IA de fotografías del catálogo. La versión de la galería de cada proyecto conserva los originales. Las recreaciones pueden diferir en detalles de carpintería, vegetación, mobiliario, reflejos e iluminación. Conviene validarlas con el estudio antes de su publicación.
+
+La herramienta integrada de edición de imágenes generó PNG de 1672 × 941. El comando `node scripts/export-hero.mjs` convierte los PNG locales de `tmp/portadas` a WebP de 1280 × 720, 1920 × 1080 y 3840 × 2160. La última entrega es un reescalado a UHD. Los WebP están incluidos en la rama y no hace falta regenerarlos para compilar.
+
+### Instrucciones de edición empleadas
+
+Se usó la siguiente instrucción común, seguida del ajuste correspondiente a cada archivo.
+
+> Precise photographic restoration and super-resolution of the supplied architectural photograph. Render a real 3840 × 2160 pixel landscape 4K photograph with maximum fine detail, full bleed. This is a real architect's built work. Recreate this exact image and framing, same camera point, lens, exact proportions, number and positions of every opening, balcony, railing, stair, arch, roof, plants, reflections, materials, vegetation and light. Maintain the actual building absolutely unchanged. Improve clarity of fine textures, remove JPEG blocks, aliasing, grain, pixelation and blown highlights. Crisp fine edges, realistic photography, natural editorial color and nuanced highlight/shadow recovery, no HDR halos, no new architecture, new furniture, embellishments, extra windows, text or people. If necessary extend only the surroundings on the left and right to keep the building and pool in the same relative position.
+
+- **las-farolas/1.jpg** — Keep the centered cream villa with two street-level porch arches, original stairs, white balustrade wrapping around right side, EXACT window positions and tiled eaves. Maintain perfect reflection in blue swimming pool, low viewpoint, afternoon sunlight.
+- **nueva-andalucia/5.jpg** — Keep the white villa, one rectangular upper left volume with metal balcony, original tiled roof planes, exact positions of openings and shadows, green cypresses, trees and small curved edge of swimming pool. Remove only the work ladder, loose boxes and temporary debris on the patio.
+- **elviria/5.jpg** — Maintain the existing large tiled veranda, white arches on square columns, timber table, terracotta planter, shadow patterns and sliver of pool exactly.
 
 ## Desarrollo y revisión
 

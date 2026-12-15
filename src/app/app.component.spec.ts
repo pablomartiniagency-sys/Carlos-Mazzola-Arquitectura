@@ -4,13 +4,13 @@ import { AppComponent } from './app.component';
 import { projects } from './catalog';
 import { routes } from './app.routes';
 
-describe('Mazzola Arquitectura', () => {
+describe('Arquitecto Mazzola', () => {
   it('renders the studio identity and contact links', () => {
     TestBed.configureTestingModule({ imports: [AppComponent], providers: [provideRouter(routes)] });
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const root: HTMLElement = fixture.nativeElement;
-    expect(root.querySelector('.brand')?.textContent).toContain('Carlos Mazzola');
+    expect(root.querySelector('.brand')?.textContent).toContain('Arquitecto Mazzola');
     expect(root.querySelector('a[href^="tel:"]')).toBeTruthy();
   });
 

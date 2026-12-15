@@ -1,7 +1,7 @@
 <header class="pad" [class.overlay]="overlay" [class.open]="open" (focusout)="onBlur($event, bar)" #bar>
-  <a class="brand" href="/" (click)="open = false" aria-label="Carlos Mazzola Arquitectura, inicio">
-    <svg viewBox="0 0 46 36" aria-hidden="true"><path d="M25 2H2v32h23M14 34V2l15 20L44 2v32" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
-    <span>Carlos Mazzola<small>Arquitectura</small></span>
+  <a class="brand" href="/" (click)="open = false" aria-label="Arquitecto Mazzola, inicio">
+    <svg viewBox="0 0 46 36" aria-hidden="true"><path d="M1 34 14 2l13 32M7 21h14M14 34V2l15 20L44 2v32" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+    <span>Arquitecto Mazzola</span>
   </a>
   <button #toggle class="toggle" [attr.aria-expanded]="open" aria-controls="nav"
       (click)="open = !open">{{open ? 'Cerrar' : 'Menú'}} <i></i></button>

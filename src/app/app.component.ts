@@ -23,10 +23,10 @@ export class AppComponent {
       this.home = page?.routeConfig?.path === '';
       const project = page?.data['project'];
       const description = project?.description ?? page?.data['description'] ??
-        'Carlos Mazzola, arquitecto en Fuengirola. Obra nueva, reformas y dirección de obra en Málaga y la Costa del Sol.';
+        'Arquitecto Mazzola, estudio en Fuengirola. Obra nueva, reformas y dirección de obra en Málaga y la Costa del Sol.';
       this.meta.updateTag({ name: 'description', content: description });
       this.meta.updateTag({ property: 'og:description', content: description });
-      this.meta.updateTag({ property: 'og:title', content: page?.title ?? 'Carlos Mazzola' });
+      this.meta.updateTag({ property: 'og:title', content: page?.title ?? 'Arquitecto Mazzola' });
       const path = photo(project ?? projects[0]);
       const image = typeof window === 'undefined' ? path : new URL(path, window.location.origin).href;
       this.meta.updateTag({ property: 'og:image', content: image });
