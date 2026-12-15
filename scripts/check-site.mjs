@@ -20,12 +20,21 @@ const descriptions = new Set();
 for (const file of pages) {
   const path = join(root, file);
   const html = readFileSync(path, 'utf8');
+  if (process.env.CONTEXT === 'production' || origin === publicOrigin) {
+    assert(!html.includes('data-legal-draft'), file + ' → Revisa los borradores legales antes de publicar (REVISION-LEGAL.md).');
+  }
   for (const id of ['monograma', 'nombre', 'logo']) {
     assert(logo.includes('id="' + id + '"') && html.includes('/arquitecto-mazzola.svg#' + id),
       file + ' → missing logo element ' + id);
   }
   assert.match(html, /<title>[^<]*Arquitecto Mazzola/, file);
+  const footer = html.match(/<footer\b[^>]*>.*?<\/footer>/s)?.[0] ?? '';
+  assert.match(footer, /Carlos Mazzola/, file);
+  for (const link of ['/aviso-legal','/privacidad','/cookies','/nosotros#imagenes']) {
+    assert(footer.includes('href="' + link + '"'), file + ' footer → ' + link);
+  }
   if (file.replaceAll('\\', '/') === 'nosotros/index.html') {
+    assert.match(html, /id="imagenes"/, file);
     assert.match(html, /Carlos Mazzola/, file);
     assert.match(html, /Arquitecto y director del estudio/, file);
     assert.match(html, /Espacios que mejoran la forma de habitar/, file);
@@ -33,7 +42,7 @@ for (const file of pages) {
     assert.match(html, /inteligencia artificial/, file);
     assert.match(html, /Ver original/, file);
   } else {
-    assert.doesNotMatch(html, /Carlos Mazzola/i, file);
+    assert.doesNotMatch(html.replace(footer, ''), /Carlos Mazzola/i, file);
   }
   const route = '/' + file.replaceAll('\\', '/').replace(/\/?index\.html$/, '');
   const canonical = publicOrigin + directory(route);

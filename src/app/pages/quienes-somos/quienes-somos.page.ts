@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { studio } from '../../studio';
 
 @Component({
   selector: 'app-studio',
@@ -8,6 +9,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
   styleUrl: './quienes-somos.page.css'
 })
 export class QuienesSomosPage {
+  readonly studio = studio;
   view = inject(ActivatedRoute).snapshot.routeConfig?.path;
   services = [
     {

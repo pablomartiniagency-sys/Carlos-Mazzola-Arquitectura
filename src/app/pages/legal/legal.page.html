@@ -1,0 +1,92 @@
+<div class="pad legal">
+  <p class="label" data-legal-draft>Información legal · Borrador en revisión</p>
+  <h1>{{page['title']}}</h1>
+  <div class="document">
+    <nav aria-label="Documentos legales">
+      @for (item of pages; track item.path) {
+        <a [routerLink]="['/', item.path]" [attr.aria-current]="item.path === page['path'] ? 'page' : null">{{item.title}}</a>
+      }
+    </nav>
+    <article>
+      @if (page['path'] !== 'cookies') {
+        <section>
+          <h2>{{page['path'] === 'privacidad' ? 'Responsable del tratamiento' : 'Titular del sitio'}}</h2>
+          <p>{{studio.holder}} ejerce como arquitecto autónomo bajo el nombre comercial Arquitecto Mazzola.</p>
+          <p>{{studio.street}}<br>{{studio.city}}<br>
+            <a [href]="'mailto:' + studio.email">{{studio.email}}</a> · <a [href]="studio.tel">{{studio.phone}}</a>
+          </p>
+          @if (page['path'] === 'aviso-legal') {
+            <p class="review">Falta incorporar el NIF del titular.</p>
+          }
+        </section>
+      }
+      @switch (page['path']) {
+        @case ('aviso-legal') {
+          <section>
+            <h2>Datos profesionales</h2>
+            <p>Arquitecto colegiado n.º {{studio.number}} en el {{studio.college}}.</p>
+            <p class="review">Falta confirmar la denominación oficial del título, el país de expedición y, si procede, la homologación o el reconocimiento en España.</p>
+            <p>Puedes consultar la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1999-21567">Ley de Ordenación de la Edificación</a> y los
+              <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-4957">Estatutos Generales de los Colegios de Arquitectos</a>.
+              Para consultar las normas colegiales y deontológicas o comprobar la colegiación, acude a la
+              <a href="https://coamalaga.es/ventanilla/">ventanilla del Colegio de Málaga</a>.</p>
+          </section>
+          <section>
+            <h2>Servicios y consultas</h2>
+            <p>En arquitectomazzola.net presentamos obras, bocetos y servicios del estudio. Cada proyecto requiere una valoración de sus condiciones técnicas y urbanísticas. El envío de una consulta no formaliza un encargo.</p>
+            <p>Para plantear una consulta o reclamación, puedes escribir al correo o a la dirección postal del titular. También puedes consultar el
+              <a href="https://www.juntadeandalucia.es/salud/hoja/">sistema de hojas de quejas y reclamaciones de la Junta de Andalucía</a>.</p>
+            <p class="review">Falta verificar la disponibilidad de hojas en papel y electrónicas y el aviso que corresponde al estudio.</p>
+          </section>
+          <section>
+            <h2>Planos, fotografías y textos</h2>
+            <p>Los derechos sobre los contenidos pertenecen a sus respectivos titulares. Para reutilizarlos, solicita autorización al titular de los derechos, salvo en los usos que permita la ley.</p>
+            <p>Algunas imágenes del archivo se han retocado o recreado con inteligencia artificial y pueden diferir de la obra ejecutada. Explicamos <a routerLink="/nosotros" fragment="imagenes">cómo tratamos las imágenes y cómo ver los originales</a>.</p>
+          </section>
+        }
+        @case ('privacidad') {
+          <section>
+            <h2>Cuando visitas la web</h2>
+            <p>Para mostrar las páginas y proteger el sitio, el proveedor de alojamiento recibe datos técnicos como tu dirección IP, la página solicitada y el tipo de navegador. La base prevista es el interés legítimo en mantener el sitio disponible y seguro. Puedes consultar el <a routerLink="/cookies">uso de cookies e historial</a>.</p>
+          </section>
+          <section>
+            <h2>Cuando contactas con el estudio</h2>
+            <p>Tratamos los datos que facilitas por teléfono, correo o WhatsApp, como tu nombre, datos de contacto, descripción del proyecto y archivos que decidas enviar. Para responder necesitamos una vía de contacto y el motivo de la consulta. Los planos y fotografías son opcionales.</p>
+            <p>Si solicitas un presupuesto para ti, tratamos tus datos para preparar la propuesta a petición tuya. Si contratas el servicio, los usamos para ejecutar el encargo. En ambos casos se aplica el artículo 6.1.b del RGPD.</p>
+            <p>Para otras consultas, el interés legítimo del estudio es atender la comunicación que has iniciado (artículo 6.1.f). Cuando una norma exija conservar documentación, por ejemplo para cumplir obligaciones fiscales, la base será la obligación legal correspondiente (artículo 6.1.c).</p>
+          </section>
+          <section>
+            <h2>Quién interviene</h2>
+            <p>Netlify aloja la web. El correo se recibe en Gmail, de Google. Si eliges WhatsApp, abres un servicio externo que trata los datos de acuerdo con sus propias condiciones. También puedes contactar por teléfono o correo.</p>
+            <p class="review">Falta confirmar qué colaboradores y proveedores acceden a cada tipo de dato y si hay transferencias fuera del Espacio Económico Europeo. En ese caso, se indicarán los destinos, las garantías aplicables y cómo consultarlas.</p>
+          </section>
+          <section>
+            <h2>Cuánto tiempo conservamos los datos</h2>
+            <p>El criterio propuesto es conservar las consultas hasta resolverlas y las propuestas hasta que se acepten, se descarten o pierdan vigencia. Si hay un encargo, se conservará la documentación necesaria durante su ejecución y los plazos legales aplicables.</p>
+            <p class="review">Falta validar estos criterios, los plazos de conservación por tipo de documento y la eliminación de mensajes, adjuntos, copias de seguridad y registros técnicos.</p>
+          </section>
+          <section>
+            <h2>Tus derechos</h2>
+            <p>Puedes pedir acceso a tus datos, corregirlos, solicitar su supresión y, cuando proceda, limitar su uso, oponerte al tratamiento o pedir la portabilidad. Si algún tratamiento se basa en tu consentimiento, puedes retirarlo en cualquier momento sin afectar al uso anterior.</p>
+            <p>Escribe a <a [href]="'mailto:' + studio.email">{{studio.email}}</a> o a la dirección postal indicada al inicio. Identifica la consulta y el derecho que deseas ejercer. Puedes presentar una reclamación ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
+          </section>
+        }
+        @case ('cookies') {
+          <section>
+            <h2>Qué utiliza esta web</h2>
+            <p>Las cookies son pequeños archivos que una web puede guardar en tu navegador. Esta versión del sitio no instala cookies de publicidad, medición de audiencia ni seguimiento. Las fuentes y las imágenes se sirven desde la propia web.</p>
+            <p>Cuando eliges una categoría de proyectos, la web guarda la selección en la entrada correspondiente del historial de tu navegador. Así recuperas el filtro al volver desde una obra. Esta función no crea una cookie ni un identificador publicitario.</p>
+          </section>
+          <section>
+            <h2>Enlaces a otros servicios</h2>
+            <p>El enlace a WhatsApp abre un servicio externo al pulsarlo. Ese servicio y las demás webs enlazadas aplican sus propias políticas de cookies y privacidad cuando las visitas.</p>
+          </section>
+          <section>
+            <h2>Opciones del navegador</h2>
+            <p>Desde los ajustes de privacidad de tu navegador puedes consultar, bloquear o borrar las cookies y eliminar el historial. Para conocer el tratamiento de los datos técnicos y de las consultas, lee la <a routerLink="/privacidad">política de privacidad</a>.</p>
+          </section>
+        }
+      }
+    </article>
+  </div>
+</div>

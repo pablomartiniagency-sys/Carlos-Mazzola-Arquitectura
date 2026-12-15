@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { projects } from './catalog';
+import { legalPages } from './studio';
 
 const portfolio = () => import('./pages/proyectos/proyectos.page').then(m => m.ProyectosPage);
 const studio = () => import('./pages/quienes-somos/quienes-somos.page').then(m => m.QuienesSomosPage);
@@ -20,6 +21,10 @@ export const routes: Routes = [
   }).map(([title, description]) => ({
     path: title.toLowerCase(), title: title + ' | Arquitecto Mazzola', loadComponent: studio,
     data: { description }
+  })),
+  ...legalPages.map(page => ({
+    path: page.path, title: page.title + ' | Arquitecto Mazzola', data: page,
+    loadComponent: () => import('./pages/legal/legal.page').then(m => m.LegalPage)
   })),
   { path: 'estudio', redirectTo: 'nosotros', pathMatch: 'full' },
   { path: 'quienes-somos', redirectTo: 'nosotros', pathMatch: 'full' },

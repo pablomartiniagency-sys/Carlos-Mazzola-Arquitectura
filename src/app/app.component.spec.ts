@@ -15,10 +15,20 @@ describe('Arquitecto Mazzola', () => {
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector('.brand')?.textContent).toContain('Arquitecto Mazzola');
     expect(root.querySelector('a[href^="tel:"]')).toBeTruthy();
-    const footerLinks = root.querySelectorAll<HTMLAnchorElement>('footer nav a');
+    const footerLinks = root.querySelectorAll<HTMLAnchorElement>('footer nav[aria-label="Pie de página"] a');
     expect(Array.from(footerLinks, link => link.pathname)).toEqual([
       '/', '/proyectos', '/nosotros', '/servicios', '/contacto'
     ]);
+    const information = root.querySelectorAll<HTMLAnchorElement>('footer nav[aria-label="Información legal"] a');
+    expect(Array.from(information, link => link.pathname + link.hash)).toEqual([
+      '/aviso-legal', '/privacidad', '/cookies', '/nosotros#imagenes'
+    ]);
+    expect(root.querySelector('footer address')?.textContent).toContain('Alcalá Galiano, 46');
+    const brand = root.querySelector<HTMLElement>('header .brand')!;
+    const scroll = spyOn(window, 'scrollTo');
+    root.querySelector<HTMLButtonElement>('footer button')!.click();
+    expect(document.activeElement).toBe(brand);
+    expect(scroll).toHaveBeenCalledWith(0, 0);
   });
 
   it('maps every archive entry to a unique static route and valid photos', () => {
