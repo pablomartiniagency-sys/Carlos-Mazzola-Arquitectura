@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="165 182 935 888" color="#2b2620">
+  <title>Arquitecto Mazzola</title>
+  <defs>
+    <linearGradient id="luz" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#f2dec6"/>
+      <stop offset="1" stop-color="#d0af87"/>
+    </linearGradient>
+  </defs>
+  <g id="logo" fill="currentColor">
+    <g id="monograma" fill="currentColor">
+      <g fill="none" stroke="var(--oro, #95632b)" stroke-width="var(--trazo, 2.4)">
+        <path d="M338 305H679V192M388 256V569M906 578H999M959 548V792"/>
+        <path stroke-dasharray="11 6" d="M679 318V763M617 253C795 196 959 343 959 555M660 734H859"/>
+      </g>
+      <path fill="url(#luz)" d="M359 762 461 591H529V762Z"/>
+      <path d="M285 763 549 317 731 569 906 359V763H858V471L725 644 555 399 461 561H577V591H444L342 763Z"/>
+      <g fill="none" stroke="currentColor" stroke-width="var(--trazo, 3)">
+        <path d="M575 425V763M249 763H593V684A79 79 0 0 1 662 763H1007"/>
+        <path d="M590 684V763M594 684V763" stroke-width="2"/>
+        <path d="M342 763H594M660 763H906" stroke-width="5"/>
+        <path d="M592 754V763M662 754V763" stroke-width="8"/>
+      </g>
+    </g>
+    <g id="nombre" fill="currentColor">
+      <g fill="none" stroke="var(--oro, #b27b38)" stroke-width="var(--filete, 4)">
+        <path d="M185 858H295M963 858H1072M394 1058H861"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="var(--letra, 3.8)">
+        <path d="M335 873 350 841H351L366 873M340 862H361
+                 M405 873V841H416Q427 841 427 850Q427 860 416 860H405M418 860 428 873"/>
+        <ellipse cx="483" cy="856" rx="16.5" ry="15.3"/>
+        <path d="M483 871Q494 882 501 874M540 840V859Q540 871 552 871T564 859V840
+                 M609 840V873M647 841H674M660.5 841V873
+                 M732 841H711V871H733M711 856H730
+                 M798 845C788 836 770 841 770 856S788 877 798 867
+                 M832 841H858M845 841V873"/>
+        <ellipse cx="907" cy="856" rx="16.5" ry="15.3"/>
+      </g>
+      <path d="M175 1000V914H181L228 971L275 914H280V1000H269V937L228 987L186 937V1000Z
+               M333 1000L380 914H384L431 1000H419L382 933L345 1000Z
+               M483 914H554L495 991H554V1000H476L535 923H483Z
+               M615 914H685L626 991H685V1000H607L666 923H615Z
+               M892 914H903V991H953V1000H892Z
+               M988 1000L1037 914H1041L1090 1000H1078L1039 933L1000 1000Z"/>
+      <ellipse cx="784" cy="957" rx="43.5" ry="40" fill="none" stroke="currentColor" stroke-width="10"/>
+    </g>
+  </g>
+</svg>

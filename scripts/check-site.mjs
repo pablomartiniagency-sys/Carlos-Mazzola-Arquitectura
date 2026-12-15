@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import sharp from 'sharp';
 
 const root = 'dist/mazzola-arquitectura/browser';
+const logo = readFileSync(join(root, 'arquitecto-mazzola.svg'), 'utf8');
+assert(existsSync(join(root, 'marca.svg')));
 const pages = readdirSync(root, { recursive: true }).filter(file => /(^|[\\/])index\.html$/.test(file));
 const routes = new Set(pages.map(file => '/' + file.replaceAll('\\', '/').replace(/\/?index\.html$/, '')));
 const images = new Set();
@@ -14,6 +16,10 @@ const origin = host && new URL(host).origin;
 for (const file of pages) {
   const path = join(root, file);
   const html = readFileSync(path, 'utf8');
+  for (const id of ['monograma', 'nombre', 'logo']) {
+    assert(logo.includes('id="' + id + '"') && html.includes('/arquitecto-mazzola.svg#' + id),
+      file + ' → missing logo element ' + id);
+  }
   assert.match(html, /<title>[^<]*Arquitecto Mazzola/, file);
   assert.doesNotMatch(html, /Carlos Mazzola/i, file);
   assert.match(html, /<h1[ >]/, file);
