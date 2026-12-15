@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute, provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { AppComponent } from './app.component';
 import { artwork, caption, enhanced, photo, projects, variants } from './catalog';
 import { routes } from './app.routes';
@@ -8,6 +8,31 @@ import { ProyectosPage } from './pages/proyectos/proyectos.page';
 import { DetailPage } from './pages/detail/detail.page';
 
 describe('Arquitecto Mazzola', () => {
+  for (const menuOpen of [false, true]) {
+    it('returns from Contacto to the home page via the logo with the menu ' + (menuOpen ? 'open' : 'closed'), async () => {
+      TestBed.configureTestingModule({ imports: [AppComponent], providers: [provideRouter(routes)] });
+      const fixture = TestBed.createComponent(AppComponent);
+      const router = TestBed.inject(Router);
+      const root: HTMLElement = fixture.nativeElement;
+      fixture.detectChanges();
+      await router.navigateByUrl('/contacto');
+      fixture.detectChanges();
+      expect(root.querySelector('main h1')?.textContent).toContain('Cuéntame tu proyecto');
+      const toggle = root.querySelector<HTMLButtonElement>('header .toggle')!;
+      if (menuOpen) toggle.click();
+      fixture.detectChanges();
+      expect(toggle.getAttribute('aria-expanded')).toBe(String(menuOpen));
+      const logo = root.querySelector<HTMLAnchorElement>('header .brand')!;
+      expect(logo.pathname).toBe('/');
+      logo.querySelector('svg')!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(router.url).toBe('/');
+      expect(root.querySelector('main h1')?.textContent).toContain('Costa del Sol');
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+  }
+
   it('renders the studio identity and contact links', () => {
     TestBed.configureTestingModule({ imports: [AppComponent], providers: [provideRouter(routes)] });
     const fixture = TestBed.createComponent(AppComponent);

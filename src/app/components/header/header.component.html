@@ -1,5 +1,5 @@
 <header class="pad" [class.overlay]="overlay" [class.open]="open" (focusout)="onBlur($event, bar)" #bar>
-  <a class="brand" href="/" (click)="open = false" aria-label="Arquitecto Mazzola, inicio">
+  <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="Arquitecto Mazzola, inicio">
     <svg viewBox="0 0 2690 630" aria-hidden="true">
       <title>Arquitecto Mazzola</title>
       <use href="/arquitecto-mazzola.svg#monograma" transform="translate(-224 -180)"/>
@@ -8,7 +8,7 @@
   </a>
   <button #toggle class="toggle" [attr.aria-expanded]="open" aria-controls="nav"
       (click)="open = !open">{{open ? 'Cerrar' : 'Menú'}} <i></i></button>
-  <nav id="nav" aria-label="Principal" (click)="open = false">
+  <nav id="nav" aria-label="Principal" (click)="closeMenu()">
     <a routerLink="/proyectos" routerLinkActive="current" ariaCurrentWhenActive="location">Proyectos</a>
     <a routerLink="/nosotros" routerLinkActive="current" ariaCurrentWhenActive="page">Nosotros</a>
     <a routerLink="/servicios" routerLinkActive="current" ariaCurrentWhenActive="page">Servicios</a>
