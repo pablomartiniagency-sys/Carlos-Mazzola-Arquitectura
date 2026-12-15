@@ -75,7 +75,9 @@
         </a>
       }
     </div>
-    <button class="skip-book" (click)="about.focus(); about.scrollIntoView()">Saltar cuaderno ↓</button>
+    <button type="button" class="skip-book" (click)="jumpFromBook()">
+      {{pastBook() ? 'Volver al inicio ↑' : 'Saltar cuaderno ↓'}}
+    </button>
   </div>
 </section>
 <section class="pad section about" #about tabindex="-1" aria-label="Nosotros">

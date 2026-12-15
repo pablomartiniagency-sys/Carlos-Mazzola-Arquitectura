@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { backToTop } from '../../back-to-top';
 import { legalPages, studio } from '../../studio';
 
 @Component({
@@ -17,7 +18,6 @@ export class FooterComponent {
   currentYear = new Date().getFullYear();
 
   backToTop() {
-    this.document.querySelector<HTMLElement>('header .brand')?.focus({preventScroll: true});
-    this.document.defaultView?.scrollTo(0, 0);
+    backToTop(this.document);
   }
 }

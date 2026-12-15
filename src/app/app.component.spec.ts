@@ -33,6 +33,43 @@ describe('Arquitecto Mazzola', () => {
     });
   }
 
+  it('skips the notebook, returns straight to the header and resets the shortcut', async () => {
+    TestBed.configureTestingModule({ imports: [AppComponent], providers: [provideRouter(routes)] });
+    const fixture = TestBed.createComponent(AppComponent);
+    const root: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/');
+    fixture.detectChanges();
+    const shortcut = root.querySelector<HTMLButtonElement>('.skip-book')!;
+    const about = root.querySelector<HTMLElement>('.about')!;
+    const waitForLabel = async (label: string) => {
+      for (let frame = 0; frame < 30 && shortcut.textContent?.trim() !== label; frame++) {
+        await new Promise(requestAnimationFrame);
+        fixture.detectChanges();
+      }
+      expect(shortcut.textContent?.trim()).toBe(label);
+    };
+    expect(shortcut.textContent?.trim()).toBe('Saltar cuaderno ↓');
+    shortcut.click();
+    expect(document.activeElement).toBe(about);
+    await waitForLabel('Volver al inicio ↑');
+    expect(window.scrollY).toBeGreaterThan(0);
+    shortcut.click();
+    expect(window.scrollY).toBe(0);
+    expect(document.activeElement).toBe(root.querySelector('header .brand'));
+    await waitForLabel('Saltar cuaderno ↓');
+
+    // Reproduce a tall viewport where the footer and the tail of the book fit together.
+    about.style.cssText = 'height:65vh; padding:0; overflow:hidden';
+    root.querySelector<HTMLElement>('footer')!.style.cssText = 'height:25vh; overflow:hidden';
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    await waitForLabel('Volver al inicio ↑');
+    expect(about.getBoundingClientRect().top).toBeGreaterThan(0);
+    shortcut.click();
+    expect(window.scrollY).toBe(0);
+    await waitForLabel('Saltar cuaderno ↓');
+  });
+
   it('renders the studio identity and contact links', () => {
     TestBed.configureTestingModule({ imports: [AppComponent], providers: [provideRouter(routes)] });
     const fixture = TestBed.createComponent(AppComponent);
@@ -50,10 +87,10 @@ describe('Arquitecto Mazzola', () => {
     ]);
     expect(root.querySelector('footer address')?.textContent).toContain('Alcalá Galiano, 46');
     const brand = root.querySelector<HTMLElement>('header .brand')!;
-    const scroll = spyOn(window, 'scrollTo');
+    const scroll: jasmine.Spy = spyOn(window, 'scrollTo');
     root.querySelector<HTMLButtonElement>('footer button')!.click();
     expect(document.activeElement).toBe(brand);
-    expect(scroll).toHaveBeenCalledWith(0, 0);
+    expect(scroll).toHaveBeenCalledWith({top: 0, left: 0, behavior: 'instant'});
   });
 
   it('maps every archive entry to a unique static route and valid photos', () => {

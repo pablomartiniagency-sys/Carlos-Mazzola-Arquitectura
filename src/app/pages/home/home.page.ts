@@ -1,5 +1,6 @@
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, NgZone } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, NgZone, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { backToTop } from '../../back-to-top';
 import { projects, Project, artwork, variants, caption } from '../../catalog';
 
 @Component({
@@ -20,6 +21,8 @@ export class HomePage {
   private root: HTMLElement = inject(ElementRef).nativeElement;
   private zone = inject(NgZone);
   private destroy = inject(DestroyRef);
+  private readonly about = viewChild.required<ElementRef<HTMLElement>>('about');
+  readonly pastBook = signal(false);
   private changeSlide?: (previous: number, step: number) => void;
 
   hero(project: Project, size: number) {
@@ -32,10 +35,24 @@ export class HomePage {
     this.changeSlide?.(previous, step);
   }
 
+  jumpFromBook() {
+    const section = this.about().nativeElement;
+    if (this.pastBook()) {
+      backToTop(section.ownerDocument);
+      return;
+    }
+    section.focus({preventScroll: true});
+    section.scrollIntoView({block: 'start', behavior: 'instant'});
+  }
+
   constructor() {
     let disposed = false;
     this.destroy.onDestroy(() => { disposed = true; });
     afterNextRender(() => this.zone.runOutsideAngular(async () => {
+      // On tall screens the last edge of the notebook can remain visible above the footer.
+      const observer = new IntersectionObserver(([entry]) => this.pastBook.set(entry.isIntersecting));
+      observer.observe(this.about().nativeElement);
+      this.destroy.onDestroy(() => observer.disconnect());
       const { animateHome } = await import('./motion');
       if (disposed) return;
       const motion = animateHome(this.root);
