@@ -1,3 +1,5 @@
+import { restored } from './restored';
+
 export interface Project {
   slug: string;
   title: string;
@@ -76,7 +78,7 @@ export const projects: Project[] = [
     category: "Reforma integral",
     description: "Los croquis anticipan cómo cambia la casa al abrir nuevas terrazas hacia el jardín.",
     cover: 6,
-    labels: ["Croquis de fachada","Fachada principal antes","Fachada principal después","Croquis de acceso","Acceso antes","Acceso después","Piscina antes","Piscina después"],
+    labels: ["Croquis de fachada","Fachada principal antes","Render · Fachada principal","Croquis de acceso","Acceso antes","Render · Acceso","Piscina antes","Render · Piscina"],
     comparison: [5,6]
   },
   {
@@ -206,4 +208,34 @@ export const projects: Project[] = [
 
 export function photo(project: Project, number = project.cover) {
   return '/obras/' + project.slug + '/' + number + '.jpg';
+}
+
+const covers = new Set(['las-farolas--1', 'nueva-andalucia--5', 'elviria--5']);
+
+function edition(project: Project, number: number) {
+  const id = project.slug + '--' + number;
+  if (covers.has(id)) {
+    const edges = [1280, 1920, 3840];
+    return { base: '/portadas/' + project.slug, edges, widths: edges };
+  }
+  return restored[id] && { base: '/recreaciones/' + id, edges: [960, 1920, 3840], widths: restored[id] };
+}
+
+export function enhanced(project: Project, number = project.cover) {
+  return !!edition(project, number);
+}
+
+export function artwork(project: Project, number = project.cover) {
+  const image = edition(project, number);
+  return image ? image.base + '-1920.webp' : photo(project, number);
+}
+
+export function variants(project: Project, number = project.cover) {
+  const image = edition(project, number);
+  return image ? image.edges.map((edge, i) =>
+    image.base + '-' + edge + '.webp ' + image.widths[i] + 'w').join(', ') : null;
+}
+
+export function caption(project: Project, number = project.cover) {
+  return project.labels[number-1] + (enhanced(project, number) ? ' · Recreación con IA' : '');
 }

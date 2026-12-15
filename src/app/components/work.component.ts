@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Project, photo } from '../catalog';
+import { artwork, enhanced, Project, variants } from '../catalog';
 
 @Component({
   selector: 'app-work',
@@ -8,13 +8,16 @@ import { Project, photo } from '../catalog';
   template: `
     <a class="work" [routerLink]="['/proyectos', project.slug]">
       <div class="frame" [class.drawing]="project.category === 'Bocetos'">
-        <img [src]="photo(project)" [alt]="project.labels[project.cover - 1]" loading="lazy">
+        <img [src]="artwork(project)" [attr.srcset]="variants(project)" sizes="(max-width:760px) 90vw, min(44vw,720px)"
+             [alt]="project.labels[project.cover - 1]" loading="lazy">
       </div>
       <div class="row"><h3>{{project.title}}</h3><span class="arrow" aria-hidden="true">↗</span></div>
-      <p class="label">{{project.category}}{{project.labels[project.cover - 1].startsWith('Render') ? ' · Render' : ''}}</p>
+      <p class="label">{{project.category}}{{project.labels[project.cover - 1].startsWith('Render') ? ' · Render' : ''}}{{enhanced(project) ? ' · Recreación con IA' : ''}}</p>
     </a>`
 })
 export class WorkComponent {
   @Input({ required: true }) project!: Project;
-  photo = photo;
+  artwork = artwork;
+  enhanced = enhanced;
+  variants = variants;
 }

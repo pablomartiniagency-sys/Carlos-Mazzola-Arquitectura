@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
-import { projects } from './catalog';
+import { artwork, caption, enhanced, photo, projects, variants } from './catalog';
 import { routes } from './app.routes';
 
 describe('Arquitecto Mazzola', () => {
@@ -21,6 +21,24 @@ describe('Arquitecto Mazzola', () => {
       for (const index of [project.cover, ...(project.comparison ?? [])]) {
         expect(project.labels[index - 1]).toBeTruthy();
       }
+    }
+  });
+
+  it('keeps archive views and studies intact and discloses every reconstruction', () => {
+    for (const project of projects) {
+      project.labels.forEach((label,i) => {
+        const n = i + 1;
+        if (project.category === 'Bocetos' || /antes|croquis|en obra/i.test(label)) {
+          expect(artwork(project,n)).toBe(photo(project,n));
+        }
+        if (enhanced(project,n)) {
+          expect(caption(project,n)).toContain('Recreación con IA');
+          expect(variants(project,n)?.split(', ').length).toBe(3);
+          expect(artwork(project,n)).toContain('-1920.webp');
+        } else {
+          expect(variants(project,n)).toBeNull();
+        }
+      });
     }
   });
 });

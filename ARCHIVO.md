@@ -18,6 +18,23 @@ Se usó la siguiente instrucción común, seguida del ajuste correspondiente a c
 - **nueva-andalucia/5.jpg** — Keep the white villa, one rectangular upper left volume with metal balcony, original tiled roof planes, exact positions of openings and shadows, green cypresses, trees and small curved edge of swimming pool. Remove only the work ladder, loose boxes and temporary debris on the patio.
 - **elviria/5.jpg** — Maintain the existing large tiled veranda, white arches on square columns, timber table, terracotta planter, shadow patterns and sliver of pool exactly.
 
+## Galería y cuaderno de obra
+
+Las 115 imágenes originales siguen en `public/obras`. El visor ofrece «Ver original» en cada imagen reconstruida. Los comparadores de reforma utilizan exclusivamente los archivos originales. Las imágenes de estado previo, obra en curso, dibujos y alzados se mantienen sin reconstruir.
+
+El cuaderno combina el croquis 2 de Elviria con la vista 5 del porche. Un trazado SVG interpreta el cambio de perspectiva. La segunda hoja enlaza el croquis 5 de El Paraíso con el render 1 de la misma vivienda. Son imágenes de proyecto. Los botones permiten volver al dibujo o avanzar por las cinco hojas. Con movimiento reducido se muestran enlaces estáticos.
+
+Las reconstrucciones de las galerías se generaron individualmente a partir de cada JPEG. Los originales de edición locales se guardan en `tmp/recreaciones/identificador--número.png`. Con esos archivos, `node scripts/export-archive.mjs` produce tres WebP por vista en `public/recreaciones` con 960, 1920 y 3840 píxeles en el lado largo. Mantiene las proporciones del PNG y escribe los anchos reales en `src/app/restored.ts`. El mayor tamaño se obtiene mediante reescalado. Los WebP y sus dimensiones se incluyen en la rama para que la compilación no necesite los PNG.
+
+### Instrucciones de edición de las galerías
+
+> Use case: precise architectural image restoration. The single supplied image is the EXACT edit target, not a style reference. Deliver one high fidelity clean 4K full-bleed version. Reconstruct fine texture conservatively and resolve compression, low resolution, grain and haze. Professional editorial architecture finish, nuanced tonal detail. STRICT: same aspect ratio and orientation as source, identical framing and perspective, original lighting, materials and colors. Do not redesign, restage, mirror, crop or extend. Maintain EVERY architectural line, all original windows and divisions, rooflines, balconies, pillars, openings, furniture and landscaping one-for-one. Do not modernize anything. Preserve existing signage and markings exactly, do not invent lettering, do not add watermarks, props or people. No borders, no montage.
+
+Se añadió una de estas dos instrucciones según la vista de referencia.
+
+- Keep as a natural photograph.
+- This source is an architectural visualization. Preserve its exact design as a render.
+
 ## Desarrollo y revisión
 
 - Instalar con `npm ci` y ejecutar `npm start`.

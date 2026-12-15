@@ -5,16 +5,17 @@
     <div><p class="label">{{project.category}}</p><p class="lead">{{project.description}}</p></div>
   </div>
   <button class="cover" (click)="show(project.cover)" aria-label="Ampliar imagen principal">
-    <img [src]="photo(project)" [alt]="project.title + ' · ' + project.labels[project.cover - 1]" fetchpriority="high">
-    <span>{{project.labels[project.cover - 1]}}　 ⤢</span>
+    <img [src]="artwork(project)" [attr.srcset]="variants(project)" sizes="min(90vw, 1550px)"
+         [attr.data-original]="photo(project)" [alt]="project.title + ' · ' + caption(project)" fetchpriority="high">
+    <span>{{caption(project)}}　 ⤢</span>
   </button>
   @if (project.comparison; as pair) {
     <section>
-      <h2>Antes y después</h2>
+      <h2>{{proposal ? 'Estado previo y propuesta' : 'Antes y después'}}</h2>
       <div class="compare" [style.--split]="position + '%'">
         <img [src]="photo(project,pair[1])" [alt]="project.labels[pair[1]-1]" loading="lazy">
         <img class="before" [src]="photo(project,pair[0])" [alt]="project.labels[pair[0]-1]" loading="lazy">
-        <span>Antes</span><span>Después</span>
+        <span>Antes</span><span>{{proposal ? 'Propuesta' : 'Después'}}</span>
         <div class="divider" aria-hidden="true">↔</div>
         <input type="range" min="0" max="100" [value]="position" #slider
           aria-label="Porcentaje visible de la vista anterior a la reforma" (input)="position = +slider.value">
@@ -27,8 +28,10 @@
       <div class="grid">
         @for (label of project.labels; track $index; let i = $index) {
           <button (click)="show(i+1)">
-            <img [src]="photo(project,i+1)" loading="lazy" [alt]="project.title + ' · ' + label">
-            <span class="row">{{label}} <span aria-hidden="true">⤢</span></span>
+            <img [src]="artwork(project,i+1)" [attr.srcset]="variants(project,i+1)"
+                 sizes="(max-width:760px) 90vw, min(44vw,720px)" [attr.data-original]="photo(project,i+1)"
+                 loading="lazy" [alt]="project.title + ' · ' + caption(project,i+1)">
+            <span class="row">{{caption(project,i+1)}} <span aria-hidden="true">⤢</span></span>
           </button>
         }
       </div>
@@ -39,11 +42,19 @@
   </a>
 </article>
 <dialog #viewer aria-label="Galería ampliada" (keydown.arrowleft)="move(-1)" (keydown.arrowright)="move(1)">
-  <div class="row"><span>{{project.title}}</span><button (click)="viewer.close()">Cerrar ×</button></div>
-  <img [src]="photo(project,slide)" [alt]="project.labels[slide-1]">
+  <div class="row">
+    <span>{{project.title}}</span>
+    @if (enhanced(project,slide)) {
+      <button class="toggle" (click)="original = !original">{{original ? 'Ver recreación' : 'Ver original'}}</button>
+    }
+    <button (click)="viewer.close()">Cerrar ×</button>
+  </div>
+  <img [src]="original ? photo(project,slide) : artwork(project,slide)"
+       [attr.srcset]="original ? null : variants(project,slide)" sizes="92vw"
+       [alt]="project.labels[slide-1]">
   <div class="row">
     <button aria-label="Imagen anterior" (click)="move(-1)" [disabled]="project.labels.length === 1">←</button>
-    <span aria-live="polite">{{project.labels[slide-1]}} · {{slide}} / {{project.labels.length}}</span>
+    <span aria-live="polite">{{original ? project.labels[slide-1] + ' · Original' : caption(project,slide)}} · {{slide}} / {{project.labels.length}}</span>
     <button aria-label="Imagen siguiente" (click)="move(1)" [disabled]="project.labels.length === 1">→</button>
   </div>
 </dialog>

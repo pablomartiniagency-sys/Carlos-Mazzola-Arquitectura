@@ -7,6 +7,7 @@ const root = 'dist/mazzola-arquitectura/browser';
 const pages = readdirSync(root, { recursive: true }).filter(file => /(^|[\\/])index\.html$/.test(file));
 const routes = new Set(pages.map(file => '/' + file.replaceAll('\\', '/').replace(/\/?index\.html$/, '')));
 const images = new Set();
+const editions = new Set();
 const host = process.env.SITE_URL || (process.env.CONTEXT === 'production' ? process.env.URL : process.env.DEPLOY_PRIME_URL);
 const origin = host && new URL(host).origin;
 
@@ -20,13 +21,21 @@ for (const file of pages) {
   for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) {
     assert(routes.has(href.split('#')[0]), file + ' → ' + href);
   }
-  for (const [, src] of html.matchAll(/<img [^>]*src="([^"]+)"/g)) {
-    if (src.startsWith('/portadas/')) {
-      for (const width of [1280,1920,3840]) {
-        const path = join(root,src.replace('-1920.', '-' + width + '.'));
-        const info = await sharp(path).metadata();
-        assert.equal(info.width,width);
-        assert.equal(info.height,width * 9 / 16);
+  for (const [tag, src] of html.matchAll(/<img [^>]*\bsrc="([^"]+)"[^>]*>/g)) {
+    const original = tag.match(/data-original="([^"]+)"/)?.[1];
+    if (original) {
+      assert(original.startsWith('/obras/') && existsSync(join(root,original)), original);
+      images.add(original);
+    }
+    const hero = src.startsWith('/portadas/');
+    if (hero || src.startsWith('/recreaciones/')) {
+      editions.add(src);
+      for (const edge of [hero ? 1280 : 960,1920,3840]) {
+        const asset = src.replace('-1920.', '-' + edge + '.');
+        const info = await sharp(join(root,asset)).metadata();
+        assert.equal(Math.max(info.width,info.height),edge);
+        assert(tag.includes(asset + ' ' + info.width + 'w'), file + ' → ' + asset);
+        if (hero) assert.equal(info.height,edge * 9 / 16);
       }
       continue;
     }
@@ -39,7 +48,9 @@ for (const file of pages) {
 }
 const archive = readdirSync(join(root, 'obras'), {recursive:true}).filter(file => file.endsWith('.jpg'));
 assert.equal(images.size, archive.length, 'Some archive files are not visible in the site');
-console.log('Verified ' + pages.length + ' pages and ' + images.size + ' archive images.');
+assert.equal(editions.size * 3, ['portadas','recreaciones'].reduce((sum, dir) =>
+  sum + readdirSync(join(root,dir)).filter(name => name.endsWith('.webp')).length, 0));
+console.log('Verified ' + pages.length + ' pages, ' + images.size + ' archive images and ' + editions.size + ' responsive sets.');
 
 // A preview must not advertise a sitemap for a different deployment.
 if (origin) {

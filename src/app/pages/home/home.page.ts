@@ -1,6 +1,6 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, NgZone } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { projects, photo, Project } from '../../catalog';
+import { projects, Project, artwork, variants, caption } from '../../catalog';
 
 @Component({
   selector: 'app-home',
@@ -9,9 +9,12 @@ import { projects, photo, Project } from '../../catalog';
   styleUrls: ['./home.page.css','./book.css']
 })
 export class HomePage {
-  photo = photo;
   slides = [projects[0], projects[2], projects[4]];
-  selected = [projects[1], projects[6], projects[3], projects[0]];
+  // The oblique render (1) follows the viewpoint of the El Paraíso study (5).
+  selected = [projects[4], { ...projects[1], cover:1 }, projects[6], projects[3], projects[0]];
+  artwork = artwork;
+  variants = variants;
+  caption = caption;
   index = 0;
   get current() { return this.slides[this.index]; }
   private root: HTMLElement = inject(ElementRef).nativeElement;

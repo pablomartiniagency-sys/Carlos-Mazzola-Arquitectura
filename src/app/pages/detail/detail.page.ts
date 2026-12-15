@@ -1,6 +1,6 @@
 import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { photo, Project, projects } from '../../catalog';
+import { artwork, caption, enhanced, photo, Project, projects, variants } from '../../catalog';
 
 @Component({
   selector: 'app-detail',
@@ -13,10 +13,19 @@ export class DetailPage {
   project: Project = inject(ActivatedRoute).snapshot.data['project'];
   next = projects[(projects.indexOf(this.project) + 1) % projects.length];
   photo = photo;
+  artwork = artwork;
+  caption = caption;
+  variants = variants;
+  enhanced = enhanced;
+  original = false;
+  get proposal() {
+    return this.project.comparison && this.project.labels[this.project.comparison[1]-1].startsWith('Render');
+  }
   position = 50;
   slide = this.project.cover;
 
   show(number: number) {
+    this.original = false;
     this.slide = number;
     this.viewer.nativeElement.showModal();
   }

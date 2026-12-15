@@ -36,32 +36,94 @@ export function animateHome(root: HTMLElement) {
   });
 
   media.add('(prefers-reduced-motion: no-preference) and (min-height: 640px)', () => {
+    const previous = folio.querySelector<HTMLButtonElement>('.previous')!;
+    const forward = folio.querySelector<HTMLButtonElement>('.forward')!;
+    const reveal = folio.querySelector<HTMLButtonElement>('.reveal')!;
+    const status = folio.querySelector<HTMLElement>('.paging .label')!;
+    const studies = [...folio.querySelectorAll<HTMLElement>('.study')];
+    const finished = sheets[0].querySelector<HTMLElement>('.finished')!;
+    const tracing = folio.querySelector<SVGElement>('.tracing')!;
+    const lines = [...tracing.querySelectorAll('path')];
+    // The first two sheets get an extra beat for the sketch reveal.
+    const turns = sheets.slice(0,-1).map((_,i) => i + Math.min(i,1) + 1.54);
+    const end = sheets.length + studies.length;
+    const stops = sheets.map((_,i) => i === 0 ? 0 : turns[i-1] + .78);
+    let active = -1;
     folio.classList.add('moving');
-    const activate = (index: number) => sheets.forEach((s,i) => s.inert = i !== index);
+    const activate = (index: number) => {
+      if (active === index) return;
+      active = index;
+      sheets.forEach((s,i) => s.inert = i !== index);
+      status.textContent = '0' + (index + 1) + ' / 0' + sheets.length;
+      previous.disabled = index === 0;
+      forward.disabled = index === sheets.length - 1;
+      reveal.hidden = index >= studies.length;
+    };
     activate(0);
+
     const timeline = gsap.timeline({
-      scrollTrigger: {trigger:folio, start:'top top', end:'bottom bottom', scrub:.35}
+      scrollTrigger: {trigger:folio, start:'top top', end:'bottom bottom', scrub:.32, invalidateOnRefresh:true}
     });
-    let active = 0;
+    const isRevealed = () => timeline.time() >= stops[active] + (active === 0 ? 1.04 : .56);
     timeline.eventCallback('onUpdate', () => {
-      const current = Math.min(sheets.length-1, Math.floor(timeline.time()+.5));
-      if (current !== active) activate(active = current);
+      const nextTurn = turns.findIndex(start => timeline.time() < start + .39);
+      activate(nextTurn === -1 ? sheets.length - 1 : nextTurn);
+      if (!reveal.hidden) {
+        const label = isRevealed() ? 'Ver croquis' : active === 0 ? 'Ver obra' : 'Ver render';
+        if (reveal.textContent !== label) reveal.textContent = label;
+      }
     });
-    gsap.fromTo(sheets[0].parentElement!, { rotation: -7, scale:.86 }, {
-      rotation:0, scale:1, ease:'none',
-      scrollTrigger:{trigger:folio, start:'top 80%', end:'top top', scrub:true}
+    const seek = (time: number) => {
+      const trigger = timeline.scrollTrigger!;
+      window.scrollTo({top:trigger.start + time / end * (trigger.end - trigger.start), behavior:'smooth'});
+    };
+    const go = (step:number) => {
+      const destination = Math.max(0, Math.min(sheets.length-1,active+step));
+      seek(stops[destination]);
+    };
+    const toggleDrawing = () => seek(isRevealed() ? stops[active] : turns[active] - .08);
+    reveal.addEventListener('click', toggleDrawing);
+    const back = () => go(-1);
+    const next = () => go(1);
+    previous.addEventListener('click', back);
+    forward.addEventListener('click', next);
+    gsap.fromTo(sheets[0].parentElement!, { rotation: -5, scale:.88, yPercent:6 }, {
+      rotation:0, scale:1, yPercent:0, ease:'none',
+      scrollTrigger:{trigger:folio, start:'top 85%', end:'top top', scrub:true}
     });
+
+    // The original study and the pool-side view use different viewpoints.
+    // Draw the final elevation between them, then reveal the photograph along its lines.
+    gsap.set(finished,{clipPath:'inset(0 100% 0 0)'});
+    lines.forEach(line => {
+      const length = line.getTotalLength();
+      gsap.set(line, { strokeDasharray:length, strokeDashoffset:length });
+    });
+    timeline.to(studies[0], { opacity:0, scale:1.04, duration:.5, ease:'power1.inOut' },.12)
+      .to(lines,{ strokeDashoffset:0, duration:.49, stagger:.05, ease:'power1.inOut' },.13)
+      .to(finished,{clipPath:'inset(0 0% 0 0)',duration:.68, ease:'power1.inOut'},.69)
+      .to(tracing,{opacity:0,duration:.44},1.04);
+    const render = sheets[1].querySelector<HTMLElement>('.finished')!;
+    gsap.set(render, {clipPath:'inset(100% 0 0 0)'});
+    timeline.to(studies[1], {scale:1.06, opacity:0, duration:.85, ease:'power1.inOut'}, stops[1]+.12)
+      .to(render, {clipPath:'inset(0% 0 0 0)', duration:.85, ease:'power1.inOut'}, stops[1]+.14);
     sheets.forEach((sheet,i) => {
       if (i) {
-        gsap.set(sheet,{rotation:i%2 ? 2 : -2, xPercent:i*1.1});
-        timeline.to(sheet,{rotation:0,xPercent:0,duration:.72,ease:'power1.out'},i-1+.15);
+        gsap.set(sheet,{rotation:i%2 ? 1.25 : -1.25, xPercent:i*.59});
+        timeline.to(sheet,{rotation:0,xPercent:0,duration:.62,ease:'power1.out'},turns[i-1]+.12);
       }
       if (i < sheets.length-1) {
-        timeline.to(sheet, {rotationY:-150,rotation:-4, duration:.82,ease:'power1.inOut'},i+.1);
+        timeline.to(sheet,{rotationY:-150,rotation:-2.5,duration:.73,ease:'power1.inOut'},turns[i])
+          .to(sheet,{filter:'brightness(.74)',duration:.4},turns[i]+.02);
       }
     });
+    timeline.to({}, {duration:.01},end-.01);
     ScrollTrigger.refresh();
     return () => {
+      previous.removeEventListener('click', back);
+      reveal.removeEventListener('click', toggleDrawing);
+      reveal.textContent = 'Ver obra';
+      forward.removeEventListener('click', next);
       folio.classList.remove('moving');
       sheets.forEach(s => s.inert = false);
     };

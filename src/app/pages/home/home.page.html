@@ -28,21 +28,47 @@
     </button>
   </div>
 </section>
-<section class="folio" aria-label="Obras seleccionadas">
+<section class="folio" id="cuaderno" aria-label="Obras seleccionadas">
   <div class="desk pad">
     <div class="heading">
       <p class="label">Cuaderno de obra</p>
       <h2>Obras <em>seleccionadas</em></h2>
       <a routerLink="/proyectos" class="action">Ver todos los proyectos <span>↗</span></a>
+      <div class="paging">
+        <button type="button" class="previous" aria-label="Página anterior">←</button>
+        <button type="button" class="forward" aria-label="Página siguiente">→</button>
+        <button type="button" class="reveal">Ver obra</button>
+        <span class="label" aria-live="polite"></span>
+      </div>
     </div>
     <div class="book">
+      <div class="binding" aria-hidden="true">@for (ring of [1,2,3,4,5,6,7,8,9,10]; track ring) { <i></i> }</div>
       @for (project of selected; track project.slug; let i = $index) {
         <a class="sheet" [routerLink]="['/proyectos',project.slug]" [style.z-index]="selected.length - i">
-          <div class="row label"><span>{{project.category}}</span><span>0{{i+1}} / 04</span></div>
-          <img [src]="photo(project)" [alt]="project.labels[project.cover - 1]" loading="lazy"
-            [class.sketch]="project.category === 'Bocetos'">
+          <div class="row label"><span>{{i === 0 ? 'Del croquis a la obra' : i === 1 ? 'Del croquis al render' : project.category}}</span><span>0{{i+1}} / 0{{selected.length}}</span></div>
+          <div class="plate">
+            @if (i === 0) {
+              <img src="/obras/croquis-elviria/2.jpg" class="study sketch" alt="Croquis original de Elviria">
+            } @else if (i === 1) {
+              <img src="/obras/el-paraiso/5.jpg" class="study sketch" alt="Croquis original de El Paraíso" loading="lazy">
+            }
+            <img class="finished" [src]="artwork(project)" [attr.srcset]="variants(project)"
+              sizes="(max-width:850px) 90vw, 58vw" [alt]="project.labels[project.cover - 1]" loading="lazy"
+              [class.sketch]="project.category === 'Bocetos'">
+            @if (i === 0) {
+              <svg class="tracing" viewBox="0 0 1000 563" preserveAspectRatio="xMidYMid slice"
+                   fill="none" stroke="#3b4039" stroke-width="1.5" aria-hidden="true">
+                <path d="M25 204L1012 75 M-28 373L1004 438 M12 477L605 573 M388 133V461 M643 105V488" opacity=".36" stroke-width=".8"/>
+                <path d="M95 191L373 156 454 115 640 83 648 62 718 51 737 69 1020 43 M104 206L354 181 385 167 1007 110 M376 161L998 99 M385 182L1004 128"/>
+                <path d="M116 215L387 201 M138 215V378L375 390 M167 250L289 245V383L167 378Z M172 256L284 251V378 M231 252V380"/>
+                <path d="M376 397V252H422V403Z M378 251Q491 111 640 251 M403 250Q462 167 511 253L511 398 M640 251H696V430H640Z M688 250Q826 90 1015 246 M373 259H429M633 259H703"/>
+                <path d="M512 236L639 233V401L512 399Z M573 234V404 M745 229L968 225V436L745 418Z M873 228V429 M496 357L794 369 789 376 500 363Z M508 364V416H523V364 M766 375V438H780V375"/>
+                <path d="M0 508L324 565 M0 501L362 564 M0 384L376 402 M424 410L642 428 M698 431L1004 459 M5 432L542 480 M48 373L981 551 M610 554L755 429 M446 538L701 425 M170 527L555 406" stroke-width="1"/>
+              </svg>
+            }
+          </div>
           <div class="row"><h3>{{project.title}}</h3><span class="arrow">↗</span></div>
-          <p>{{project.labels[project.cover-1]}}</p>
+          <p>{{caption(project)}}</p>
         </a>
       }
     </div>
